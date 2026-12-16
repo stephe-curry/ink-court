@@ -1,0 +1,36 @@
+from pathlib import Path as P
+a=P('Game/Assets')
+p=a/'Puppet.cs'
+s=p.read_text()
+i=s.index('        var waist=joints');j=s.index('        joints["Head"].rotation',i);k=s.index('        Vector3 swing=',j)
+prefix=s[i:j]
+s=s[:i]+'''        SetTorso(time,cycle,run,reach,lunge,load,turn,recoil);
+'''.replace('        SetTorso','        float run=localWalk.magnitude,cycle=Sin(stride);\n        float depth=SetTorso')+s[j:k]+'''        SwordArm(cycle,run,angle,lift,reach);
+    }
+    // Only the ancestor chain of Blade contributes to the deposited stroke.
+    public Vector3 SampleTip(float time,float angle,float lift,float lunge,float load,float turn){
+        SetTorso(time,0,0,1,lunge,load,turn,0);
+        SwordArm(0,0,angle,lift,1);
+        return Tip;
+    }
+    float SetTorso(float time,float cycle,float run,float reach,float lunge,float load,float turn,float recoil){
+'''+prefix.replace('        float run=localWalk.magnitude,cycle=Sin(stride);\n','')+'''        return depth;
+    }
+    void SwordArm(float cycle,float run,float angle,float lift,float reach){
+'''+s[k:]
+s=s.replace('    public void Tint','    float lastLight=-1,lastFade=-1;\n    public void Tint').replace('        tint.SetFloat("_Hit"', '''        if(light==lastLight&&fade==lastFade)return;
+        lastLight=light;lastFade=fade;
+        tint.SetFloat("_Hit"''')
+p.write_text(s)
+p=a/'Combat.cs'
+s=p.read_text().replace('PoseCut(sweep,slope,lunge,1-lunge);\n                    var tip=me.rig.Tip;', 'var tip=me.rig.SampleTip(clock,sweep,slope,lunge,1-lunge,TurnAngle(sweep,lunge));')
+s=s[:s.index('    void PoseCut')]+s[s.index('    void Strike'):]
+p.write_text(s)
+p=a/'Brush.cs'
+p.write_text(p.read_text().replace('if(!start)indices.AddRange(new[]{i-2,i-1,i,i,i-1,i+1});','''if(!start){
+            indices.Add(i-2);indices.Add(i-1);indices.Add(i);
+            indices.Add(i);indices.Add(i-1);indices.Add(i+1);
+        }'''))
+p=a/'CourtUI.cs'
+p.write_text(p.read_text().replace('    Font font;', '    Font font;\n    GUIStyle label;').replace('var style=new GUIStyle(GUI.skin.label){font=font,fontSize=size,alignment=TextAnchor.MiddleCenter};','''var style=label??=new GUIStyle(GUI.skin.label){font=font,alignment=TextAnchor.MiddleCenter};
+        style.fontSize=size;''').replace('readonly float[] mixdown=new float[44100*6];','float[] mixdown;').replace('elapsed=6;recording=true;', 'elapsed=6;mixdown=new float[44100*6];recording=true;'))

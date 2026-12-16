@@ -1,0 +1,43 @@
+# Unity generated & cache directories (all versions)
+**/Library/
+**/Temp/
+**/Obj/
+**/obj/
+**/Logs/
+**/UserSettings/
+**/MemoryCaptures/
+**/Recordings/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Build outputs & app bundles
+**/Builds/
+*.app/
+*.apk
+*.aab
+
+# Review playback frames, scratch & large generated comparison HTMLs
+**/Output/
+**/Scratch/
+*验收对照.html
+对照墙*.html
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# macOS / OS junk
+.DS_Store
+Thumbs.db

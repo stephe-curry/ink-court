@@ -1,0 +1,10 @@
+from run import *
+d=P(sys.argv[1])
+tag=sys.argv[2]
+with (d/(tag+'.hud')).open('w') as f:
+ stream=sp.Popen(['/usr/bin/log','stream','--style','compact','--level','debug','--predicate','process == "InkCourt" AND eventMessage CONTAINS "HUD"'],stdout=f)
+ try:
+  os.environ.update(MTL_HUD_ENABLED="1",MTL_HUD_LOG_ENABLED="1")
+  play(d,tag)
+ finally:
+  stream.terminate();stream.wait()

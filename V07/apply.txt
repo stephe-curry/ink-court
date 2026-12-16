@@ -1,0 +1,45 @@
+from pathlib import Path
+def patch(f,*pairs):
+ p=Path('Game/Assets')/f;s=p.read_text()
+ for a,b in pairs:
+  assert a in s,a
+  s=s.replace(a,b)
+ p.write_text(s)
+patch('Editor/CourtBuild.cs',('InkCourt06','InkCourt07'))
+patch('CourtUI.cs',('Review06','Review07'),('        GUI.color=new Color(.99f','''        if(ended&&me.hp>0&&!pause){
+            TextAt(0,654,w,"庭 院 已 静     ·     退敌 "+kills+" / "+mob.Count+"     ·     R 再入庭院",17,dark);
+            return;
+        }
+        GUI.color=new Color(.99f'''))
+patch('Court.cs',('    Camera cam;', '''    Camera cam;
+    CourtWash wash;
+    float settling;
+    void OnDestroy()=>wash?.Dispose();
+    void Settle(float dt){
+        if(settling>=2.4f)return;
+        settling+=dt;
+        wash.Settle(settling/1.15f);
+        for(int i=impacts.Count-1;i>=0;i--)if(impacts[i].Tick(dt))impacts.RemoveAt(i);
+        for(int i=strokes.Count-1;i>=0;i--)if(strokes[i].Tick(dt))strokes.RemoveAt(i);
+        for(int i=marks.Count-1;i>=0;i--)if(marks[i].Tick(dt))marks.RemoveAt(i);
+        CameraPose(dt);
+    }'''),('        source=cam.', '        wash=new CourtWash(bg,cam.transform.up);\n        source=cam.'),
+('        ResetEffects();','        settling=0;wash.Clear();\n        ResetEffects();'),
+('        if(pause||ended)return;', '''        if(ended&&me.hp>0&&!pause)Settle(Min(Time.unscaledDeltaTime,.05f));
+        if(pause||ended)return;'''),('        trail?.Redraw();','''        trail?.Redraw();
+        if(ended&&me.hp>0)EndStroke();
+        wash.Commit();'''),
+('for(int j=0;j<4;j++)fx[j,i]', 'for(int j=0;j<(i==0?4:3);j++)fx[j,i]'))
+patch('Combat.cs',('                trail=new Stroke(cut.width','                wash.StartCut();\n                trail=new Stroke(cut.width'),
+('                    trail.Add(ink,phase);','                    trail.Add(ink,phase);\n                    wash.Deposit(ink,phase,cut.width);'),
+('                for(int i=0;i<=60;i++)\n                    line.Add(me.p+me.dir*(cut.reach*i/60)+Vector3.up*(.75f+.17f*i/60),i/60f);','''                for(int i=0;i<=60;i++){
+                    var point=me.p+me.dir*(cut.reach*i/60)+Vector3.up*(.75f+.17f*i/60);
+                    line.Add(point,i/60f);
+                    wash.Deposit(point,i/60f,.24f);
+                }'''))
+patch('Resources/Stroke.shader',('    return half4(pigment,alpha);','''    if(_Cut!=-1||_Seed>0){
+        float3 dye=lerp(float3(.018,.085,.14),float3(.045,.40,.32),saturate(pool+flank*.34));
+        pigment=lerp(pigment,dye,.70*(1-saturate((pigment.r-pigment.g)*3)));
+        alpha*=.73;
+    }
+    return half4(pigment,alpha);'''))

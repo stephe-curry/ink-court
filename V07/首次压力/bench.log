@@ -1,0 +1,45 @@
+Mono path[0] = '/Users/stephen/Desktop/project/game/水墨画/V05/Test07/Builds/InkCourt07.app/Contents/Resources/Data/Managed'
+Mono config path = '/Users/stephen/Desktop/project/game/水墨画/V05/Test07/Builds/InkCourt07.app/Contents/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Users/stephen/Desktop/project/game/水墨画/V05/Test07/Builds/InkCourt07.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Metal RecreateSurface[0x14f658820]: surface size 1280x720
+UnloadTime: 0.477583 ms
+BENCH 1280 720 60.0024000960038 sync 0 Apple M3 10000000
+DirectoryNotFoundException: Could not find a part of the path "/Users/stephen/Desktop/project/game/水墨画/V05/Test07/Logs/Review07/bench.csv".
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x00164] in <2d46e6b023034f37b1d478b12927ab18>:0 
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <2d46e6b023034f37b1d478b12927ab18>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamWriter..ctor (System.String path, System.Boolean append, System.Text.Encoding encoding, System.Int32 bufferSize) [0x00055] in <2d46e6b023034f37b1d478b12927ab18>:0 
+  at System.IO.StreamWriter..ctor (System.String path) [0x00008] in <2d46e6b023034f37b1d478b12927ab18>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.StreamWriter..ctor(string)
+  at System.IO.File.WriteAllText (System.String path, System.String contents) [0x00026] in <2d46e6b023034f37b1d478b12927ab18>:0 
+  at Court+<Bench>d__139.MoveNext () [0x002d6] in <edd73749a5024bfd97b9fd21ae415d86>:0 
+  at UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) [0x00023] in <202616ce42cc46d3a5f0aa87ad4ac517>:0 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+2026-12-15 20:48:00.991 InkCourt[36932:186714] error messaging the mach port for IMKCFRunLoopWakeUpReliable

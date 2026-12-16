@@ -1,0 +1,40 @@
+from pathlib import Path as P
+p=P('Game/Assets/Puppet.cs')
+s=p.read_text().replace('    Silk left,right;', '''    Silk left,right;
+    static CourtHand leftHand,rightHand;''')
+s=s.replace('                m.RecalculateNormals();','''                m.RecalculateNormals();
+                if(model=="D2"&&(q.name=="ElbowL"||q.name=="ElbowR")){
+                    bool lhs=q.name=="ElbowL";
+                    var hand=new CourtHand(m,lhs?-1:1,System.Array.IndexOf(q.colors,7));
+                    if(lhs)leftHand=hand;else rightHand=hand;
+                }''')
+i=s.index('        joints["ArmL"].rotation');j=s.index('    // Only',i)
+s=s[:i]+'''        float rhythm=cycle*run;
+        var balance=Q(0,turn-28*Sin(turn*Deg2Rad))*new Vector3(
+            -.44f-.48f*reach,-.94f+.78f*reach,-.14f-.74f*reach+.32f*rhythm+.27f*load);
+        var free=CourtArm.Solve(balance,-1,39+29*load-19*lunge+6*rhythm,
+            -19+21*reach,.24f+.43f*load+.12f*run-.13f*lunge);
+        ApplyArm(joints["ArmL"],joints["ElbowL"],free);
+        leftHand.Shape(Quaternion.Inverse(free.lower)*free.wrist,free.curl);
+        var grip=SwordArm(cycle,run,angle,lift,reach,lunge,load);
+        rightHand.Shape(Quaternion.Inverse(grip.lower)*grip.wrist,grip.curl);
+    }
+    void ApplyArm(Transform upper,Transform lower,CourtArm.Pose pose){
+        upper.rotation=root.rotation*pose.upper;
+        lower.rotation=root.rotation*pose.lower;
+    }
+'''+s[j:]
+s=s.replace('SwordArm(0,0,angle,lift,1);','SwordArm(0,0,angle,lift,1,lunge,load);').replace('void SwordArm(float cycle,float run,float angle,float lift,float reach)', 'CourtArm.Pose SwordArm(float cycle,float run,float angle,float lift,float reach,float drive,float load)')
+i=s.index('        joints["ArmR"].rotation',s.index('CourtArm.Pose SwordArm'))
+s=s[:i]+'''        var grip=CourtArm.Solve(arm,1,38+28*load-23*drive+6*run*cycle,
+            -22+18*drive+13*lift,.72f+.18f*drive+.09f*load);
+        ApplyArm(joints["ArmR"],joints["ElbowR"],grip);
+        // Align the knuckle axis with the hilt. The pivot stays on the wrist.
+        var aim=swing+Vector3.up*Lerp(-.38f,lift,reach);
+        grip.wrist=Q(0,angle)*Q(90-Atan(aim.y)*Rad2Deg,0)*Q(0,10*load-8*drive);
+        edge.rotation=root.rotation*grip.wrist;
+        return grip;
+    }
+}
+'''
+p.write_text(s)

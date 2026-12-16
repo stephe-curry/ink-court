@@ -1,0 +1,34 @@
+from pathlib import Path as P
+a=P('Game/Assets')
+p=a/'Puppet.cs'
+s=p.read_text().replace('    static CourtHand leftHand,rightHand;', '''    static CourtHand leftHand,rightHand;
+    CourtArm.Pose freePose,gripPose;
+    public void CommitMeshes(){
+        leftHand.Shape(Quaternion.Inverse(freePose.lower)*freePose.wrist,freePose.curl);
+        rightHand.Shape(Quaternion.Inverse(gripPose.lower)*gripPose.wrist,gripPose.curl);
+        left.Commit();right.Commit();
+    }''')
+s=s.replace('leftHand.Shape(Quaternion.Inverse(free.lower)*free.wrist,free.curl);','freePose=free;').replace('rightHand.Shape(Quaternion.Inverse(grip.lower)*grip.wrist,grip.curl);','gripPose=grip;')
+p.write_text(s)
+p=a/'Silk.cs'
+s=p.read_text().replace('            Vector3 width=', '''        }
+        init=true;lastTime=time;
+    }
+    float lastTime;
+    public void Commit(){
+        Transform basis=origin.root;
+        for(int i=0;i<N;i++){
+            float u=i/(N-1f),phase=lastTime*6-u*6+sign*.7f;
+            Vector3 width=''').replace('        init=true;mesh.vertices','        mesh.vertices')
+p.write_text(s)
+p=a/'Court.cs'
+s=p.read_text().replace('        while(dt>.00001f&&!ended){','''        if(dt<=.00001f||ended)return;
+        while(dt>.00001f&&!ended){''').replace('    }\n    void Tick(float dt,Vector3 walk){','''        // Preserve every integration step, submit only the final visible mesh.
+        me.rig.CommitMeshes();
+        trail?.Redraw();
+    }
+    void Tick(float dt,Vector3 walk){''')
+p.write_text(s)
+p=a/'Stroke.cs'
+s=p.read_text().replace('if(!sealedEnd){Redraw();return false;}','if(!sealedEnd)return false;')
+p.write_text(s)

@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪渡 · 斩影试验</title>
+<style>
+body{margin:3vh auto;width:min(96%,1080px);background:#101c2a;color:#eff6ff;font:16px system-ui}header,footer,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{font:28px Songti SC,serif;margin:.5em 0}small,p{color:#bfd1e5}button,a{background:none;color:inherit;border:1px solid #52677e;padding:9px 12px;cursor:pointer;text-decoration:none;border-radius:4px;font:inherit}button[aria-pressed=true]{background:#dae9fa;color:#152537}canvas{width:100%;display:block;cursor:crosshair;margin:14px 0;touch-action:none}output{color:#ffd393}nav{justify-content:start}p{line-height:1.7}
+</style>
+<header><h1>雪渡　<small>斩影试验</small></h1><a href="渡口.png">查看场景原画 ↗</a></header>
+<nav><button>贴身</button><button>隔空斩影</button><button>一剑双影</button><button>转动光向</button><button>斩影开关</button></nav>
+<canvas width="1080" height="580"></canvas><footer><output></output><button>重试</button></footer>
+<p>移动鼠标瞄准，单击出剑，WASD 走位。也可直接点选上方局面，再点击雪地。红绦是你，深蓝长影可命中，浅灰影只作参照。每次挥剑对同一人最多计一次。此页只检验站位与命中，敌人静止。</p>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),buttons=document.querySelectorAll('button'),out=document.querySelector('output');
+const foes=[[670,180],[735,260],[880,400]],reach=138,arc=.87;
+let x,y,a,side=1,on=true,mode=1;
+function test(px,py){let dx=px-x,dy=py-y,r=Math.hypot(dx,dy);return r<=reach&&(dx*Math.cos(a)+dy*Math.sin(a)>=r*Math.cos(arc))}
+function hit([u,v]){
+ if(test(u,v))return '人';
+ if(on)for(let i=1;i<=72;i++)if(test(u-side*4*i,v+2*i))return '影';
+ return ''}
+function line(x,y,u,v,w,c){ctx.beginPath();ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+function dot(x,y,r,c){ctx.beginPath();ctx.fillStyle=c;ctx.arc(x,y,r,0,7);ctx.fill()}
+function paint(strike=false){
+let g=ctx.createLinearGradient(0,0,850,580);g.addColorStop(0,'#94aac5');g.addColorStop(.5,'#e4edf7');g.addColorStop(1,'#aac0dc');ctx.fillStyle=g;ctx.fillRect(0,0,1080,580);ctx.lineCap='round';
+let h=foes.map(hit);
+for(let [u,v] of foes){let dx=-288*side;let c=on?'#435b8099':'#7b869039';line(u,v,u+dx,v+144,16,c);dot(u+dx,v+144,11,c)}
+ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,reach,a-arc,a+arc);ctx.closePath();ctx.fillStyle=strike?'#fff9':'#ffffff55';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=strike?4:1;ctx.stroke();
+foes.forEach(([u,v],i)=>{dot(u,v,18,'#152538');dot(u,v-6,12,'#324c66');line(u-6,v-3,u+6,v-3,3,'#d5e6f5');if(strike&&h[i]){dot(u,v,23,'#fff8');ctx.fillStyle='#812e23';ctx.font='bold 20px system-ui';ctx.fillText(h[i]==='人'?'直击':'断影',u-22,v-38)}});
+line(x,y,x-38*Math.cos(a-.2),y-38*Math.sin(a-.2),6,'#c23726');line(x,y,x+72*Math.cos(a),y+72*Math.sin(a),4,'#36475c');dot(x,y,19,'#22364c');dot(x,y,15,'#c7a27e');dot(x,y,5,'#302922');
+ctx.fillStyle='#203751';ctx.font='20px system-ui';ctx.fillText('月光来自'+(side===1?'右上':'左上')+'  ·  '+(on?'可斩影':'仅直击'),32,42);
+if(strike)out.innerText='这一剑命中 '+h.filter(Boolean).length+' 人，直击 '+h.filter(t=>t==='人').length+'，断影 '+h.filter(t=>t==='影').length;
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode||i===4&&on))}
+function preset(i){mode=i;side=1;on=true;[x,y,a]=[[602,203,-.45],[294,325,0],[368,360,0]][i];out.innerText='点击「试挥一剑」或瞄准雪地单击';paint()}
+buttons.forEach((b,i)=>b.onclick=()=>{if(i<3)return preset(i);if(i===5)return preset(mode<3?mode:1);if(i===3)side*=-1;else on=!on;out.innerText='光影规则已改变，请重新出剑';paint()})
+function aim(e){let r=canvas.getBoundingClientRect();a=Math.atan2((e.clientY-r.top)*580/r.height-y,(e.clientX-r.left)*1080/r.width-x);paint(e.type==='pointerdown')}
+canvas.onpointermove=aim;canvas.onpointerdown=aim;
+onkeydown=e=>{let d=({w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]})[e.key.toLowerCase()];if(d){mode=-1;x=Math.max(24,Math.min(1056,x+16*d[0]));y=Math.max(28,Math.min(555,y+16*d[1]));paint()}}
+document.querySelector('footer').insertAdjacentHTML('beforeend','<button onclick="paint(true)">试挥一剑</button>');preset(1)
+</script></html>

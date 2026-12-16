@@ -1,0 +1,43 @@
+from pathlib import Path as P
+a=P('Game/Assets')
+p=a/'Combat.cs'
+s=p.read_text().replace('    float Sweep(float time)=>move<2?pattern.Sweep(time):pattern.Blade(time);','''    void CaptureEntry(){
+        entry=poseReady?lastPose:new Posture{angle=31,twist=-7,reach=.06f};
+        entrySpeed=angularSpeed;entryTwist=twistSpeed;
+    }''')
+s=s.replace('        entry=poseReady?lastPose:new Posture{angle=31,twist=-7,reach=.06f};\n        entrySpeed=angularSpeed;entryTwist=twistSpeed;carry=false;', '        CaptureEntry();carry=false;')
+s=s.replace('            drive=1;run=.3f;angle=135;reach=.6f;twist=39;', '''            float u=Clamp01((.17f-dash)/.055f);
+            float settle=SmoothStep(0,1,1-dash/.071f);
+            float pull=SmoothStep(0,1,u);
+            angle=LerpAngle(Join(entry.angle,135,entrySpeed,u,.055f),31,settle);
+            twist=LerpAngle(Join(entry.twist,39,entryTwist,u,.055f),-7,settle);
+            reach=Lerp(Lerp(entry.reach,.6f,pull),.06f,settle);
+            drive=Lerp(entry.drive,1,pull)*(1-settle);
+            lift=entry.lift*(1-pull);load=entry.load*(1-pull);
+            run=.3f*(1-settle);''')
+s=s.replace('            angle=Lerp(31,Sweep(t),wind);','            float sweepAngle=cut.Sweep(t);\n            angle=sweepAngle;').replace('Sweep(t)/Abs(cut.start)*Sign(cut.start)*-1','-sweepAngle/cut.start').replace('float sweep=Sweep(time);','float sweep=cut.Sweep(time);')
+s=s.replace('                load=.42f+.58f*Clamp01(hold);\n                angle=64+62*load;reach=.38f;twist=41*load;lift=-.3f;', '''                float draw=SmoothStep(0,1,hold/.105f);
+                float tension=.42f+.58f*Clamp01(hold);
+                load=draw*tension;angle=Lerp(31,64+62*tension,draw);
+                reach=Lerp(.06f,.38f,draw);twist=Lerp(-7,41*tension,draw);lift=-.3f*draw;''')
+s=s.replace('(.56f+.54f*load)','(.56f+.54f*tension)')
+s=s.replace('            }else chargePulse=0;', '''            }else{
+                chargePulse=0;
+                float sway=Sin(me.step)*run;
+                angle+=sway*6;twist-=sway*7;reach+=.035f*run;
+            }''')
+s=s.replace('            load=wind*(1-cut.Drive(t));\n            drive=cut.Drive(t)*follow;\n            me.p=Bound(attackStart+me.dir*(approach*cut.Drive(t)));','''            float progress=cut.Drive(t);
+            load=wind*(1-progress);
+            drive=progress*follow;
+            me.p=Bound(attackStart+me.dir*(approach*progress));''')
+p.write_text(s)
+p=a/'Court.cs'
+s=p.read_text().replace('            EndStroke();','            CaptureEntry();\n            EndStroke();')
+p.write_text(s)
+p=a/'CourtArm.cs'
+s=p.read_text().replace('    public void Shape(Quaternion q,float curl){','''    Quaternion previous;
+    float previousCurl=-1;
+    public void Shape(Quaternion q,float curl){
+        if(curl==previousCurl&&q.Equals(previous))return;
+        previous=q;previousCurl=curl;''')
+p.write_text(s)

@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剑过留彩 · 实机对照</title>
+<style>
+body{margin:3vw auto;padding:0 3%;max-width:1150px;background:#f6f2ea;color:#292b2b;font:16px/1.7 system-ui}h1{font:normal 34px 'Songti SC',serif;letter-spacing:.14em}h1 small{font:14px system-ui;color:#925341}button{cursor:pointer;color:inherit;padding:8px 14px;background:transparent;border:1px solid #bfb7ac;font:inherit;border-radius:5px;margin:0 6px 8px 0}button[aria-pressed=true]{background:#265550;color:white}img,video{display:block;width:100%;height:auto}p{color:#61584e;font-size:14px}#pic{position:relative;margin-top:10px}#pic img+img{position:absolute;inset:0}input{width:100%;accent-color:#265550}label{display:flex;gap:18px;align-items:center;white-space:nowrap;margin:12px 0}#divider{position:absolute;top:0;bottom:0;width:1px;background:#fff;box-shadow:0 0 4px #3336}
+</style>
+<h1>剑过留彩 <small>无客喜宴　/　庭院实测</small></h1>
+<div id="buttons"></div><div id="pic"><img id="after" alt="V07 实机"><img id="before" alt="V06 实机"><div id="divider"></div></div>
+<label id="control">V06 原版<input type="range" id="split" min="0" max="100" value="50" aria-label="拖动对比两版">V07 留彩</label>
+<p id="desc"></p>
+<h2>六名纸人清场</h2><video controls muted playsinline preload="metadata" src="剑过留彩-清场.mp4"></video>
+<p>自动输入，30 Hz，无声。末尾保留停笔后的画面。</p>
+<script>
+const by=id=>document.getElementById(id), split=by('split')
+const base='../V05/Test07/Logs/Review07/'
+const compare=()=>{by('before').style.clipPath='inset(0 '+(100-split.value)+'% 0 0)';by('divider').style.left=split.value+'%'}
+split.oninput=compare
+const shots=[['回旋斩','frame037'],['连招','frame062'],['拔刀','frame118'],['清场留色','finish'],...[1,10,50,100].map(n=>[n+' 剑','wash1-'+n]),['原地 100 剑','wash0-100']]
+for(const [label,name] of shots){
+ const b=document.createElement('button');b.textContent=label;by('buttons').append(b)
+ b.onclick=()=>{
+  for(const item of by('buttons').children)item.setAttribute('aria-pressed',String(item===b))
+  const pair=name.startsWith('frame')
+  by('after').src=base+name+'.png'
+  by('before').hidden=!pair
+  for(const id of ['before','control','divider'])by(id).style.display=pair?'':'none'
+  if(pair)by('before').src='../V05/Play06/Logs/Review06/'+name+'.png'
+  by('desc').textContent=pair?'拖动滑块。左边是 V06，右边是 V07，两版使用同一组输入。':name==='finish'?'正常战斗结束后的实际留色，按 R 重开后清空。':'压力测试专用。提高纸人生命值，轮换三剑，等待即时特效散去后截图。'
+  compare()
+ }
+}
+by('buttons').firstChild.click()
+</script></html>

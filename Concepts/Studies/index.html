@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一纸山河 · 四种画法</title>
+<style>
+body{background:#f6f2e9;color:#233b38;margin:2vw auto;width:min(94%,150vh);font:16px system-ui}header,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,b{font-family:Songti SC,serif;letter-spacing:.1em}h1{font-size:26px;margin:10px 0}button{cursor:pointer;background:none;color:inherit;border:1px solid #cfc8bb;padding:8px 16px;font:inherit}button[aria-pressed=true]{background:#963e29;color:white}main{display:grid;grid-template-columns:1fr 1fr;gap:1vw 2vw}a{color:inherit;text-decoration:none}section{padding:10px 0}small{color:#6c6c60}div{overflow:hidden;aspect-ratio:1.825}img{display:block;width:100%;transform:translateY(var(--shift,-33.55%))}footer{margin:14px 0;font-size:13px} @media(max-width:760px){main{grid-template-columns:1fr}button{padding:6px 12px}}
+</style>
+<header><h1>一纸山河 · 四种画法</h1><nav><button>战前</button><button>交手</button><button>战后</button><button>三联图</button></nav></header>
+<main>
+<a href="A.png" target="_blank"><section><b>A　水拓</b><small>剑风牵动墨流</small></section><div><img alt="水拓|剑风牵动墨流" src="A.png"></div></a>
+<a href="B.png" target="_blank"><section><b>B　剪纸</b><small>翻开松鹤剪影</small></section><div><img alt="剪纸|翻开松鹤剪影" src="B.png"></div></a>
+<a href="C.png" target="_blank"><section><b>C　刮画</b><small>擦出青绿山河</small></section><div><img alt="刮画|擦出青绿山河" src="C.png"></div></a>
+<a href="D.png" target="_blank"><section><b>D　微雕</b><small>笔触长成山峰</small></section><div><img alt="微雕|笔触长成山峰" src="D.png"></div></a>
+</main><footer>静态概念研究　·　方向键切换阶段　·　点击画面查看三联原图</footer>
+<script>
+let current=1;const buttons=[...document.querySelectorAll('button')];
+function show(i){current=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.body.style.setProperty('--shift',['-0.2%','-33.55%','-66.9%','0%'][i]);document.querySelectorAll('div').forEach(d=>d.style.aspectRatio=i===3?'auto':'1.825')}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show((current+(e.key==='ArrowLeft'?3:1))%4)};show(1)
+</script></html>

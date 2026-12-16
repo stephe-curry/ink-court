@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>竹间六客 · 主角设定</title>
+<style>
+*{box-sizing:border-box}body{background:#fcf8f1;color:#292523;margin:3vw auto;width:min(94%,1480px);font:15px system-ui}h1,b{font-family:Songti SC,serif;letter-spacing:.12em}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:0;font-size:27px}nav{margin:20px 0}button{background:none;color:inherit;padding:7px 14px;border:1px solid #d4cbc0;cursor:pointer;font:inherit}button[aria-pressed=true]{color:white;background:#92382a}input{accent-color:#92382a}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--w,320px)),1fr));gap:20px}a{color:inherit;text-decoration:none}div{overflow:hidden;aspect-ratio:var(--ratio);margin-bottom:8px}img{display:block;width:var(--width);transform:translate(var(--x),var(--y))}small{color:#796d61}a:hover b{color:#92382a}
+</style>
+<header><h1>竹间六客</h1><label>小图<input type="range" min="100" max="680" value="320">大图</label></header>
+<nav><button>正面</button><button>侧面</button><button>背面</button><button>俯视</button><button>待机</button><button>挥剑</button><button>整张设定</button></nav>
+<main>
+<a href="A.png" target="_blank"><div><img src="A.png" alt="落魄浪客"></div><b>A　落魄浪客</b></a>
+<a href="B.png" target="_blank"><div><img src="B.png" alt="白衣剑仙"></div><b>B　白衣剑仙</b></a>
+<a href="C.png" target="_blank"><div><img src="C.png" alt="黑衣刺客"></div><b>C　黑衣刺客</b></a>
+<a href="D.png" target="_blank"><div><img src="D.png" alt="水墨侠客"></div><b>D　水墨侠客</b></a>
+<a href="E.png" target="_blank"><div><img src="E.png" alt="斗笠隐士"></div><b>E　斗笠隐士</b></a>
+<a href="F.png" target="_blank"><div><img src="F.png" alt="少年剑客"></div><b>F　少年剑客</b></a>
+</main><p><small>左右键切换视角　·　点击人物查看原图　·　俯视为概念示意，实际镜头待 Unity 测试</small></p>
+<script>
+let active=3;const btn=[...document.querySelectorAll('button')],css=(k,v)=>document.body.style.setProperty('--'+k,v);
+function show(i){active=i;btn.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const width=[512,512,512,480,460,610,1536][i],left=[0,512,1024,0,480,926,0][i];css('ratio',width+'/'+(i===6?1024:512));css('width',153600/width+'%');css('x',-left/15.36+'%');css('y',i>=3&&i<=5?'-50%':'0%')}
+btn.forEach((b,i)=>b.onclick=()=>show(i));document.querySelector('input').oninput=e=>css('w',e.target.value+'px');onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))show((active+(e.key==='ArrowLeft'?6:1))%7)};show(3)
+</script></html>

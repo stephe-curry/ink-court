@@ -1,0 +1,98 @@
+Mono path[0] = '/Users/stephen/Desktop/project/game/水墨画/V08/Builds/InkCourt08_M1.app/Contents/Resources/Data/Managed'
+Mono config path = '/Users/stephen/Desktop/project/game/水墨画/V08/Builds/InkCourt08_M1.app/Contents/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Users/stephen/Desktop/project/game/水墨画/V08/Builds/InkCourt08_M1.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.333625 ms
+M1 P0 swords=100 evade=0 hit=0 kills=0 hp=5 ended=False ready=True sim_us=0.00 
+ART B_P0_11 0.01543 16.80492 0.00000 3 3 2.1910 93.81
+ART A_P0_11 0.01623 6.95988 0.00000 3 3 2.0935 93.81
+ART B_P0_27 0.01611 6.98696 0.00000 3 3 1.6413 93.81
+ART A_P0_27 0.01543 7.26538 0.00000 3 3 1.8693 93.81
+ART B_P0_53 0.01493 7.80908 0.00000 3 3 1.7916 93.81
+ART A_P0_53 0.01488 9.08787 0.00000 3 3 1.7511 93.81
+ART B_P0_89 0.01491 6.06583 0.00000 3 3 1.5575 93.81
+ART A_P0_89 0.01489 4.39442 0.00000 3 3 1.9060 93.81
+ART B_P0_137 0.01486 4.33838 0.00000 3 3 1.7116 93.81
+ART B_P0_211 0.01493 9.22196 0.00000 3 3 1.7949 93.81
+M1 P1 swords=100 evade=0 hit=12 kills=6 hp=5 ended=True ready=True sim_us=194.12  1/0@(3.15, 3.53) 2/1@(-0.54, 3.11) 2/0@(-6.54, 0.37) 0/2@(-6.73, -1.99) 1/3@(-6.52, -1.64) 2/0@(-5.98, -1.16) 0/5@(-5.17, -0.92) 0/0@(-0.59, -1.77) 1/6@(-0.13, -1.88)
+ART B_P1_11 0.34711 11.43375 0.29688 32 8 3.4566 110.00
+ART A_P1_11 0.26581 8.05154 0.29688 32 8 2.2961 110.00
+ART B_P1_27 0.24586 7.87475 0.29688 32 8 2.6347 110.00
+ART A_P1_27 0.24104 8.50025 0.29688 32 8 2.5522 110.00
+ART B_P1_53 0.24113 8.32650 0.29688 32 8 2.5572 110.00
+ART A_P1_53 0.24796 9.30713 0.29688 32 8 1.8109 110.00
+ART B_P1_89 0.24194 9.40688 0.29688 32 8 2.2879 110.00
+ART A_P1_89 0.24176 10.89950 0.29688 32 8 1.8530 110.00
+ART B_P1_137 0.23943 8.01250 0.29688 32 8 2.1668 110.00
+ART B_P1_211 0.24273 8.20458 0.29688 32 8 2.3987 110.00
+gather 6.001696 hp 3
+M1 P2 swords=4 evade=4 hit=10 kills=6 hp=2 ended=True ready=True sim_us=211.03  7/0@(7.72, -4.10) 7/0@(7.87, -4.20) 7/0@(7.87, -4.20) 7/0@(7.87, -4.20) 0/2@(8.10, -4.41) 1/3@(8.10, -4.41) 2/4@(7.35, -3.82) 0/6@(6.10, -3.29)
+ART B_P2_11 0.01523 18.35575 0.28516 5 6 4.2770 55.00
+ART A_P2_11 0.01380 18.65471 0.28516 5 6 5.2071 55.00
+ART B_P2_27 0.01374 18.63696 0.28516 5 6 4.8686 55.00
+ART A_P2_27 0.01308 7.36900 0.28516 5 6 2.7336 55.00
+ART B_P2_53 0.01248 5.33250 0.28516 5 6 3.7497 55.00
+ART A_P2_53 0.01259 4.66087 0.28516 5 6 3.8308 55.00
+ART B_P2_89 0.01238 7.99933 0.28516 5 6 2.8833 55.00
+ART A_P2_89 0.01234 4.62825 0.28516 5 6 3.1967 55.00
+ART B_P2_137 0.01264 4.67912 0.28516 5 6 2.7867 55.00
+ART B_P2_211 0.01229 7.20933 0.28516 5 6 3.5585 55.00
+M1 P3 swords=5 evade=2 hit=6 kills=6 hp=3 ended=True ready=True sim_us=201.95  7/0@(0.00, 0.00) 6/1@(4.00, 0.00) 6/2@(4.00, 0.00) 7/0@(3.74, 0.34) 6/4@(7.53, 1.34) 6/5@(7.35, 1.17) 6/6@(5.14, 1.07)
+ART B_P3_11 0.05730 17.65200 0.29557 7 8 4.3061 59.31
+ART A_P3_11 0.02110 7.45067 0.29557 7 8 3.7066 59.31
+ART B_P3_27 0.01903 6.71212 0.29557 7 8 3.0405 59.31
+ART A_P3_27 0.01761 7.40658 0.29557 7 8 2.3743 59.31
+ART B_P3_53 0.01691 7.49075 0.29557 7 8 2.7925 59.31
+ART A_P3_53 0.01696 5.15004 0.29557 7 8 3.0271 59.31
+ART B_P3_89 0.01708 6.41342 0.29557 7 8 3.0035 59.31
+ART A_P3_89 0.01766 8.66050 0.29557 7 8 2.5590 59.31
+ART B_P3_137 0.01648 4.43567 0.29557 7 8 2.4830 59.31
+ART B_P3_211 0.01650 7.60146 0.29557 7 8 2.8813 59.31
+M1 P4 swords=12 evade=0 hit=14 kills=6 hp=3 ended=True ready=True sim_us=326.85  0/0@(1.61, 0.63) 1/0@(2.04, 0.80) 2/1@(2.47, 0.97) 0/2@(2.36, 1.70) 1/0@(2.14, 2.03) 2/3@(2.41, 1.65) 0/0@(1.37, 1.59) 1/0@(0.89, 1.57) 2/4@(0.34, 1.54) 0/0@(0.01, 1.49) 1/0@(0.29, 1.18) 2/6@(0.29, 1.18)
+ART B_P4_11 0.03068 8.38171 0.29210 12 8 3.6083 110.00
+ART A_P4_11 0.03010 9.01875 0.29210 12 8 2.4439 110.00
+ART B_P4_27 0.02911 10.21562 0.29210 12 8 2.6109 110.00
+ART A_P4_27 0.02894 8.17346 0.29210 12 8 3.0665 110.00
+ART B_P4_53 0.02933 5.52700 0.29210 12 8 2.9995 110.00
+ART A_P4_53 0.02868 5.92900 0.29210 12 8 2.9490 110.00
+ART B_P4_89 0.02871 5.60358 0.29210 12 8 2.9801 110.00
+ART A_P4_89 0.02994 6.33675 0.29210 12 8 2.7157 110.00
+ART B_P4_137 0.02891 5.58500 0.29210 12 8 2.8170 110.00
+ART B_P4_211 0.02873 6.21217 0.29210 12 8 3.0169 110.00
+M1 DONE
+Thread 0x16ef33000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16de7f000 may have been prematurely finalized
+Thread 0x16ddf3000 may have been prematurely finalized
+Thread 0x16dcdb000 may have been prematurely finalized
+Thread 0x16dd67000 may have been prematurely finalized
+CodeReloadManager destroyed

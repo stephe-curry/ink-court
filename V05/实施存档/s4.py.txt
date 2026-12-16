@@ -1,0 +1,65 @@
+from pathlib import Path as P
+a=P('Game/Assets')
+p=a/'Motion.cs'
+s=p.read_text().replace('    public static readonly Cut[] All=', '''    // Match the angular derivative on both sides of contact. Keep the
+    // original Blade for damage and outside this short visual splice.
+    public float Sweep(float t){
+        const float span=.018f;
+        float x=t-contact;
+        if(Abs(x)>=span)return Blade(t);
+        float incoming=-1.6f*start/(contact-wind);
+        float outgoing=2*end/(exit-contact);
+        float u=1-Abs(x)/span;
+        return Blade(t)+.5f*(x<0?outgoing-incoming:incoming-outgoing)*x*u*u;
+    }
+    public static readonly Cut[] All=''')
+p.write_text(s)
+p=a/'Court.cs'
+s=p.read_text().replace('            Tick(h,walk);','            continuing=(primary||buffer>0)&&!charging&&queued<0;\n            Tick(h,walk);')
+p.write_text(s)
+p=a/'Combat.cs'
+s=p.read_text().replace('    bool linking;', '''    bool linking,continuing,carry,poseReady;
+    float angularSpeed,twistSpeed,entrySpeed,entryTwist;
+    // Cubic Hermite in degrees. Limit extrapolation after a fast cancel.
+    static float Join(float from,float to,float speed,float u,float duration){
+        float tangent=Clamp(speed*duration,-90,90);
+        return from+DeltaAngle(from,to)*SmoothStep(0,1,u)+tangent*u*(1-u)*(1-u);
+    }
+    float Sweep(float time)=>move<2?pattern.Sweep(time):pattern.Blade(time);''')
+s=s.replace('lastPose=default;', 'lastPose=default;poseReady=false;angularSpeed=twistSpeed=0;')
+s=s.replace('        entry=lastPose;', '''        entry=poseReady?lastPose:new Posture{angle=31,twist=-7,reach=.06f};
+        entrySpeed=angularSpeed;entryTwist=twistSpeed;carry=false;''')
+s=s.replace('cut.Blade(t),wind','Sweep(t),wind').replace('cut.Blade(t)/Abs','Sweep(t)/Abs').replace('float sweep=cut.Blade(time);','float sweep=Sweep(time);')
+i=s.index('            if(linking&&t<cut.wind)')
+j=s.index('            drift=',i)
+s=s[:i]+'''            if(t<cut.wind){
+                float u=t/cut.wind;
+                float atWind=cut.Drive(cut.wind);
+                angle=Join(entry.angle,cut.start,entrySpeed,u,cut.wind);
+                twist=Join(entry.twist,TurnAngle(cut.start,atWind),entryTwist,u,cut.wind);
+                drive=Lerp(entry.drive,atWind,wind);
+                reach=Lerp(entry.reach,1,wind);
+                load=Lerp(entry.load,1-atWind,wind);
+                lift=Lerp(entry.lift,-cut.rise,wind);
+            }
+            if(before<=cut.exit&&t>cut.exit)carry=continuing&&move<2;
+            if(carry){
+                // If released before the chain window, flow back from the
+                // same extended pose instead of snapping to normal recovery.
+                float u=SmoothStep(0,1,InverseLerp(cut.exit+.034f,cut.duration,t));
+                float arc=SmoothStep(0,1,InverseLerp(cut.exit,cut.exit+.085f,t));
+                angle=Lerp(Lerp(cut.end,Cut.All[move+1].start,arc),31,u);
+                drive=(1-u)*(1-.65f*arc);
+                reach=(1-u)*(.98f-.18f*arc)+.06f*u+.02f*(1-arc);
+                twist=Lerp(TurnAngle(angle,drive),-7,u);
+            }
+            if(t>cut.exit)lift*=carry?1-SmoothStep(0,1,InverseLerp(cut.exit+.034f,cut.duration,t)):follow;
+
+'''+s[j:]
+s=s.replace('        lastPose=new Posture', '''        if(poseReady){
+            angularSpeed=DeltaAngle(lastPose.angle,angle)/dt;
+            twistSpeed=DeltaAngle(lastPose.twist,twist)/dt;
+        }
+        poseReady=true;
+        lastPose=new Posture''')
+p.write_text(s)

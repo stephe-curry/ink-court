@@ -1,0 +1,68 @@
+from pathlib import Path
+def edit(f,*pairs):
+ p=Path('Game/Assets')/f
+ s=p.read_text()
+ for a,b in pairs:
+  assert a in s,a
+  s=s.replace(a,b)
+ p.write_text(s)
+edit('Editor/CourtBuild.cs',('InkCourt05','InkCourt06'))
+edit('CourtUI.cs',('Logs/Review05','Logs/Review06'))
+edit('Combat.cs',('    float TurnAngle', '''    // Body compression is independent of root travel and damage timing.
+    float Compression(Cut cut,float t){
+        if(move==0)return SmoothStep(0,1,InverseLerp(.022f,.099f,t));
+        if(move==1)return .91f-.77f*SmoothStep(0,1,InverseLerp(.065f,.162f,t));
+        if(move==2)return .32f+.68f*SmoothStep(0,1,InverseLerp(.123f,.222f,t));
+        return cut.Drive(t);
+    }
+    float Elevation(Cut cut,float angle){
+        float phase=InverseLerp(cut.start,cut.end,angle);
+        if(move==0)return .21f-.39f*phase;
+        if(move==1)return -.36f+1.06f*SmoothStep(0,1,phase);
+        if(move==2)return .42f*Cos(phase*PI*2)-.08f;
+        return cut.rise*(-angle/cut.start);
+    }
+    float TurnAngle'''),
+('        if(move!=2)return angle*.53f-27*drive;', '''        if(move==0)return angle*.66f-36*drive;
+        if(move==1)return angle*.74f+24*(1-drive);
+        if(move!=2)return angle*.53f-27*drive;'''),
+('load=wind*(1-progress);\n            drive=progress*follow;', '''float pressure=Compression(cut,t);
+            load=wind*(1-pressure)*follow;
+            drive=pressure*follow;'''),
+('lift=cut.rise*Clamp(-sweepAngle/cut.start,-1,1);','lift=Elevation(cut,sweepAngle);'),
+('float atWind=cut.Drive(cut.wind);','float atWind=Compression(cut,cut.wind);'),
+('entry.lift,-cut.rise','entry.lift,Elevation(cut,cut.start)'),
+('drive=(1-u)*(1-.65f*arc);','''drive=(1-u)*Lerp(pressure,move==0?.89f:.35f,arc);
+                load=(1-u)*(1-pressure)*(1-arc);'''),
+('new Stroke(cut.width,move<2?.265f:.375f)','new Stroke(cut.width,move==0?.18f:move==1?.24f:.375f,move<3?move:-1)'),
+('float slope=cut.rise*(-sweep/cut.start);','float slope=Elevation(cut,sweep);'),
+('var tip=origin+facing*me.rig.SampleTip(clock,sweep,slope,lunge,TurnAngle(sweep,lunge),recoil);','''float compression=Compression(cut,time);
+                    var tip=origin+facing*me.rig.SampleTip(clock,sweep,slope,compression,TurnAngle(sweep,compression),recoil);'''),
+('v,heavy,fullPower));','v,heavy,fullPower,cutIndex:move));'),
+('kick=-me.dir*weight;', '''var accent=move==0?Rot(me.dir,58):move==1?Rot(me.dir,-42):me.dir;
+        kick=-accent*weight;'''))
+edit('Stroke.cs',('    int count;', '    readonly int cut;\n    int count;'),('Stroke(float width,float life){','Stroke(float width,float life,int cut=-1){\n        this.cut=cut;'),('mat.SetFloat("_Seed",seed);','mat.SetFloat("_Seed",seed);mat.SetFloat("_Cut",cut);'),
+('            float tip=SmoothStep', '''            // A fine lateral slash, an expanding upstroke and a loaded circle.
+            if(cut==0)pressure*=.46f+.32f*u;
+            if(cut==1)pressure*=.36f+1.91f*u;
+            if(cut==2)pressure*=.94f+.24f*Sin(PI*3*u);
+            float tip=SmoothStep'''))
+edit('Resources/Stroke.shader',('_Seed("Seed",Float)=0','_Seed("Seed",Float)=0 _Cut("Cut",Float)=-1'),('float _Fade,_Seed;','float _Fade,_Seed,_Cut;'),('    return half4(gray,gray*.94,gray*.98,alpha);','''    float3 pigment=float3(gray,gray*.94,gray*.98);
+    if(_Cut==0){
+        // Thin wet leading edge.
+        alpha=max(alpha,.92*(1-smoothstep(.04,.13,abs(flank+.18)))*sin(3.14159*x)*(1-_Fade));
+    }else if(_Cut==1){
+        // Two brush tips with an irregular paper-white channel.
+        alpha*=smoothstep(.06,.21,abs(flank-.12*sin(8*x)-.08*grain));
+    }else if(_Cut==2){
+        // A broken cinnabar filament inside the finishing wash.
+        float thread=(1-smoothstep(.025,.105,abs(flank+.36)))*smoothstep(.22,.5,fiber);
+        pigment=lerp(pigment,float3(.59,.037,.009),thread);
+        alpha=max(alpha,thread*(1-_Fade)*sin(3.14159*x));
+    }
+    return half4(pigment,alpha);'''))
+edit('Impact.cs',('bool ground=false){','bool ground=false,int cutIndex=-1){'),('            var d=Quaternion.AngleAxis(R(-spread,spread),Vector3.up)*dir;', '''            float fan=cutIndex==0?27:cutIndex==1?48:spread;
+            float bias=cutIndex==0?-71:cutIndex==1?52:0;
+            var d=Quaternion.AngleAxis(bias+R(-fan,fan),Vector3.up)*dir;'''),('            float land=', '''            if(cutIndex==1)v=Vector3.up*3.3f+v*.64f;
+            if(cutIndex==0)v.y*=.36f;
+            float land='''))

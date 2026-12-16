@@ -1,0 +1,43 @@
+Mono path[0] = '/Users/stephen/Desktop/project/game/水墨画/V08/Builds/InkCourt08_M1.app/Contents/Resources/Data/Managed'
+Mono config path = '/Users/stephen/Desktop/project/game/水墨画/V08/Builds/InkCourt08_M1.app/Contents/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Users/stephen/Desktop/project/game/水墨画/V08/Builds/InkCourt08_M1.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+UnloadTime: 0.248291 ms
+M1 P1 swords=102 evade=0 hit=12 kills=6 hp=4 ended=True ready=True sim_us=240.42  1/0@(3.15, 3.53) 2/1@(-0.54, 3.11) 2/0@(-6.54, 0.37) 2/2@(5.87, -1.18) 0/0@(3.78, -1.39) 1/0@(3.31, -1.29) 2/5@(2.78, -1.18) 1/0@(1.90, -1.03) 2/6@(2.15, -1.07)
+M1 DONE
+Thread 0x16d573000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16c28f000 may have been prematurely finalized
+Thread 0x16c31b000 may have been prematurely finalized
+Thread 0x16c203000 may have been prematurely finalized
+Thread 0x16c3a7000 may have been prematurely finalized
+CodeReloadManager destroyed

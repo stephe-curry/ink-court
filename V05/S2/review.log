@@ -1,0 +1,128 @@
+Mono path[0] = '/Users/stephen/Desktop/project/game/水墨画/V05/S2/Builds/InkCourt05.app/Contents/Resources/Data/Managed'
+Mono config path = '/Users/stephen/Desktop/project/game/水墨画/V05/S2/Builds/InkCourt05.app/Contents/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Users/stephen/Desktop/project/game/水墨画/V05/S2/Builds/InkCourt05.app/Contents/Resources/Data/UnitySubsystems
+GfxDevice: creating device client; kGfxThreadingModeThreaded
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.004 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Metal RecreateSurface[0x14301e0a0]: surface size 1280x720
+UnloadTime: 0.640916 ms
+PASS two targets once 30
+PASS dash 30
+PASS miss 30
+PASS perfect evade and cancel 30
+PASS charged line 30
+PASS three cut combo 30
+PASS telegraph starts 30
+PASS interruption clears tell and chains 30
+PASS outside rush no reward 30
+PASS keyboard hit -1,-1 30
+PASS keyboard hit -1,0 30
+PASS keyboard hit -1,1 30
+PASS keyboard hit 0,-1 30
+PASS keyboard hit 0,1 30
+PASS keyboard hit 1,-1 30
+PASS keyboard hit 1,0 30
+PASS keyboard hit 1,1 30
+PASS keep direction 30
+PASS mouse takeover 30
+PASS first cut right 30
+PASS reverse combo 30
+PASS charge release lock 30
+PASS two targets once 60
+PASS dash 60
+PASS miss 60
+PASS perfect evade and cancel 60
+PASS charged line 60
+PASS three cut combo 60
+PASS telegraph starts 60
+PASS interruption clears tell and chains 60
+PASS outside rush no reward 60
+PASS keyboard hit -1,-1 60
+PASS keyboard hit -1,0 60
+PASS keyboard hit -1,1 60
+PASS keyboard hit 0,-1 60
+PASS keyboard hit 0,1 60
+PASS keyboard hit 1,-1 60
+PASS keyboard hit 1,0 60
+PASS keyboard hit 1,1 60
+PASS keep direction 60
+PASS mouse takeover 60
+PASS first cut right 60
+PASS reverse combo 60
+PASS charge release lock 60
+PASS two targets once 120
+PASS dash 120
+PASS miss 120
+PASS perfect evade and cancel 120
+PASS charged line 120
+PASS three cut combo 120
+PASS telegraph starts 120
+PASS interruption clears tell and chains 120
+PASS outside rush no reward 120
+PASS keyboard hit -1,-1 120
+PASS keyboard hit -1,0 120
+PASS keyboard hit -1,1 120
+PASS keyboard hit 0,-1 120
+PASS keyboard hit 0,1 120
+PASS keyboard hit 1,-1 120
+PASS keyboard hit 1,0 120
+PASS keyboard hit 1,1 120
+PASS keep direction 120
+PASS mouse takeover 120
+PASS first cut right 120
+PASS reverse combo 120
+PASS charge release lock 120
+PASS enemy damage
+PASS release window
+TRIPLE 120 113 323
+PASS threshold 0.001
+PASS threshold 0.4999
+PASS threshold 0.5
+PASS threshold 0.5001
+PASS threshold 0.9499
+PASS threshold 0.95
+PASS threshold 0.9501
+PASS threshold 1.1499
+PASS threshold 1.15
+PASS threshold 1.1501
+PASS reserve
+PASS regen
+PASS four pixels
+PASS no shake
+Thread 0x16f36b000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x16e343000 may have been prematurely finalized
+Thread 0x16e087000 may have been prematurely finalized
+Thread 0x16e3cf000 may have been prematurely finalized
+Thread 0x16e22b000 may have been prematurely finalized
+Thread 0x16e2b7000 may have been prematurely finalized
+Thread 0x16e113000 may have been prematurely finalized
+Thread 0x16e19f000 may have been prematurely finalized
+CodeReloadManager destroyed

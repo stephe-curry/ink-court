@@ -1,0 +1,1046 @@
+Unity Editor version:    6000.6.11f1 (34837772f4f8)
+Branch:                  6000.6/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 15.7.7 (Build 24G720)
+Darwin version:          24.6.0
+Architecture:            arm64
+Running under Rosetta:   NO
+Available memory:        16384 MB
+Date:                    2026-12-15T08:47:08Z
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 11581)
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Helpers/UnityLicensingClient.app/Contents/MacOS/Unity.Licensing.Client
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 11583)
+VBCSCompiler prewarm took 2.47 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-stephen doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 11584)
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Helpers/PackageManager/Server/UnityPackageManager
+
+COMMAND LINE ARGUMENTS:
+/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/MacOS/Unity
+-batchmode
+-quit
+-projectPath
+/Users/stephen/Desktop/project/game/水墨画/V05/Game
+-executeMethod
+CourtBuild.Mac
+-logFile
+/Users/stephen/Desktop/project/game/水墨画/V05/Play06/build.log
+Successfully changed project path to: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+/Users/stephen/Desktop/project/game/水墨画/V05/Game
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [8520196800]  Target information:
+
+Player connection [8520196800]  * "[IP] 192.168.10.198 [Port] 55504 [Flags] 2 [Guid] 657971103 [EditorId] 657971103 [Version] 1048832 [Id] OSXEditor(0,stephendeMacBook-Air.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8520196800]  * "[IP] 10.31.2.85 [Port] 55504 [Flags] 2 [Guid] 657971103 [EditorId] 657971103 [Version] 1048832 [Id] OSXEditor(0,stephendeMacBook-Air.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
+
+Player connection [8520196800] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [8520196800] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-11580" after 0.2 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-stephen" at "2026-12-15T08:47:08.852058Z"
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              ed8233d651fe42a68524163f0b30be03
+  Correlation Id:          02f6fe69751cf29cfeaa0be4ee9a9fdf
+  External correlation Id: 5307424533883078730
+  Machine Id:              2LKJN3Ozz7+i93PXXtr9vOdBOFc=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-stephen" (connect: 0.58s, validation: 0.00s, handshake: 0.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-stephen-notifications" at "2026-12-15T08:47:08.906822Z"
+[Licensing::Module] Connected to LicensingClient (PId: 11584, launch time: 0.00, total connection time: 0.63s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 20067695483004-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.66s
+[Licensing::Module] Licensing is initialized (took 0.36s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 7e373bcf875ea3726ab259598c82baf1
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052672
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Helpers/Unity.DataStore 
+Unity Data Store artifact dir = Library/DataStore, working dir = /Users/stephen/Desktop/project/game/水墨画/V05/GameUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=16384, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /Users/stephen/Desktop/project/game/水墨画/V05/Game/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+ preferred device: Apple M3 (high power)
+Metal devices available: 1
+0: Apple M3 (high power)
+Using device Apple M3 (high power)
+Initializing Metal device caps: Apple M3
+Mac GPU Family: 2
+Apple GPU Family: 9
+MSL Version: 3.0
+Has Float MSAA: 1
+Has Float Filtering: 1
+ReadWrite Texture Tier: 2
+Initialize mono
+Mono path[0] = '/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/Managed'
+Mono path[1] = '/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = '/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos'
+Mono config path = '/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56580
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: /Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
+Registered in 0.000355 seconds.
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.337 seconds
+Domain Reload Profiling: 637ms
+	BeginReloadAssembly (63ms)
+		CreateAndSetChildDomain (18ms)
+	RebuildCommonClasses (3ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (30ms)
+	LoadAllAssembliesAndSetupDomain (193ms)
+		LoadAssemblies (45ms)
+		TypeCache.Refresh (140ms)
+			TypeCache.ScanAssembly (131ms)
+		AnalyzeDomain (0ms)
+	FinalizeReload (337ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (58ms)
+			ProcessInitializeOnLoadAttributes (49ms)
+			ProcessInitializeOnLoadMethodAttributes (118ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 24 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.5 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.render-pipelines.universal@dd3d9560a6c5)
+    com.unity.modules.audio@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.audio)
+    com.unity.modules.screencapture@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.screencapture)
+    com.unity.modules.imgui@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.physics@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.animation@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.imageconversion@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.imageconversion)
+    com.unity.modules.particlesystem@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.uielements@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.uielements)
+    com.unity.modules.ui@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.ui)
+    com.unity.modules.jsonserialize@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.hierarchycore@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.6.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.render-pipelines.core@8e1845564a47)
+    com.unity.shadergraph@17.6.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.shadergraph@807b608040c3)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.graph-authoring@1.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.collections@c70d71c1212e)
+    com.unity.test-framework@1.8.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.test-framework@01a8b42f9cf6)
+    com.unity.test-framework.performance@6.6.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.test-framework.performance@816c370aad5b)
+    com.unity.ext.nunit@2.1.0 (location: /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.00 seconds
+A meta data file (.meta) exists but its asset 'Assets/Probe.cs' can't be found. When moving or deleting files outside of Unity, please ensure that the corresponding .meta file is moved or deleted along with it.
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+DisplayProgressbar: Compiling Scripts
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+ExitCode: 4 Duration: 0s175ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aE-inputdata.json
+[382/580    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.16 seconds), 1 items updated, 378 evaluated
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aE.dag.json" "Library/Bee/200b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+ExitCode: 0 Duration: 0s654ms
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aE.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+ExitCode: 0 Duration: 0s739ms
+Finished compiling graph: 583 nodes, 9271 flattened edges (8061 ToBuild, 84 ToUse), maximum node priority 421
+[353/580    0s] WriteText Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.rsp
+[454/580    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[572/580    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll (+2 others)
+[573/580    0s] Csc Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[574/580    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp.dll, with 142 defines and 297 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[575/580    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll
+[576/580    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb
+[577/580    0s] ILPostProcess Library/Bee/artifacts/200b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aE.dag/Assembly-CSharp-Editor.dll, with 140 defines and 337 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[578/580    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+[579/580    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+*** Tundra build success (0.72 seconds), 10 items updated, 580 evaluated
+AssetDatabase: script compilation time: 1.849318s
+Total cache size 106390340
+Begin MonoManager ReloadAssembly
+Total cache size after purge 106390340, took 00:00:00.0592254
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Native extension for OSXStandalone target not found
+Native extension for WebGL target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.398 seconds
+Domain Reload Profiling: 765ms
+	BeginReloadAssembly (138ms)
+		DisableScriptedObjects (10ms)
+		CreateAndSetChildDomain (53ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (21ms)
+	LoadAllAssembliesAndSetupDomain (189ms)
+		LoadAssemblies (103ms)
+		TypeCache.Refresh (45ms)
+			TypeCache.ScanAssembly (40ms)
+		AnalyzeDomain (16ms)
+			BuildScriptInfoCaches (13ms)
+			ResolveRequiredComponents (3ms)
+	FinalizeReload (400ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (63ms)
+			ProcessInitializeOnLoadAttributes (51ms)
+			ProcessInitializeOnLoadMethodAttributes (33ms)
+		AwakeInstancesAfterBackupRestoration (10ms)
+Starting new worker id: 0 with log in /Users/stephen/Desktop/project/game/水墨画/V05/Game/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=2dd09a3f199f441bd96ebf31ee018521): Total: 2.976 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=655 ms
+		Asset DB Callback time: managed=71 ms, native=3 ms
+		Scripting: domain reloads=1, domain reload time=378 ms, compile time=1850 ms, other=16 ms
+		Project Asset Count: scripts=661, non-scripts=1396
+		Asset File Changes: new=0, changed=4, moved=0, deleted=1
+		Scan Filter Count: 1
+	InvokePackagesCallback: 2.983ms
+	ApplyChangesToAssetFolders: 0.113ms
+	Scan: 148.612ms
+	Collect global state as custom dependencies: 10.670ms
+	OnSourceAssetsModified: 0.290ms
+	CategorizeScriptCompilationAssets: 7.580ms
+	ProcessAssetsWithTransientArtifactChanges: 15.045ms
+	CategorizeAssets: 23.438ms
+	CompileScripts: 1850.353ms
+	ImportOutOfDateAssets: 404.214ms (401.180ms without children)
+		UnloadImportedAssets: 1.620ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.194ms
+		ImportSchedulerStart: 1.187ms
+	PostProcessAllAssets: 71.733ms
+		MonoPostProcessAllAssets: 71.388ms
+			AssetPostprocessor.OnPostprocessAllAssets 38.100ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 8.109ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.274ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 3.843ms
+			AssetChangedListener.OnPostprocessAllAssets 1.201ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 1.150ms
+			SyncVS.PostprocessSyncProject 1.057ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 0.934ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.873ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 0.703ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.452ms
+			MaterialPostprocessor.OnPostprocessAllAssets 0.384ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.324ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.287ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.268ms
+			PostProcessor.OnPostprocessAllAssets 0.183ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.172ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.161ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.155ms
+			AssetEvents.OnPostprocessAllAssets 0.137ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.103ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.071ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.068ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.065ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.064ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.054ms
+	PostAssetChangesProfiler: 1.500ms
+	UnloadStreamsBegin: 0.717ms
+	GenerateScriptTypeHashes: 0.685ms
+	GenerateScriptTypeSerializationHashes: 1.301ms
+	Untracked: 437.379ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Helpers/UnityShaderCompiler
+Launched and connected shader compiler UnityShaderCompiler after 0.01 seconds
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 0.033ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-InkCourt
+Unloading 70 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2867 unused Assets / (7.5 MB). Loaded Objects now: 3828.
+Memory consumption went from 508.1 MB to 500.6 MB.
+Total: 6.775584 ms (FindLiveObjects: 0.302000 ms CreateObjectMapping: 0.052709 ms MarkObjects: 4.443208 ms  DeleteObjects: 1.920625 ms)
+
+Importing 'GUID: 4b83569d67af61e458304325a23e5dfd - Path: Assets/Settings/PC_RPAsset.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4b83569d67af61e458304325a23e5dfd' -> (Import Result ID: '5a3f2d67a0006a429da367a82e54956e') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=eae66dc0e7a749d738136f6c7279b2f0 DependenciesID=4bf6a9330038eed5d0bd8a03a521f404 StaticDependenciesID=71a30958c4a2140b99c5cc0eabccfcb5 
+Asset Pipeline Refresh (id=1ea13d3721d194231a98384cdd012457): Total: 0.027 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+1 URP assets included in build
+- PC_RPAsset - Assets/Settings/PC_RPAsset.asset
+	 - PC_Renderer - Assets/Settings/PC_Renderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /Users/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.Rendering.Universal.URPPreprocessBuild:LogIncludedAssets (System.Collections.Generic.List`1<UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset>) (at ./Library/PackageCache/com.unity.render-pipelines.universal@dd3d9560a6c5/Editor/BuildProcessors/URPPreprocessBuild.cs:72)
+UnityEditor.Rendering.Universal.URPPreprocessBuild:OnPreprocessBuild (UnityEditor.Build.Reporting.BuildReport) (at ./Library/PackageCache/com.unity.render-pipelines.universal@dd3d9560a6c5/Editor/BuildProcessors/URPPreprocessBuild.cs:31)
+UnityEditor.Build.BuildPipelineInterfaces/<>c__DisplayClass17_0:<OnBuildPreProcess>b__1 (UnityEditor.Build.IPreprocessBuildWithReport) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/BuildPipelineInterfaces.cs:1132)
+UnityEditor.Build.BuildPipelineInterfaces:InvokeCallbackInterfacesPair<UnityEditor.Build.IPreprocessBuild, UnityEditor.Build.IPreprocessBuildWithReport> (System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuild>,System.Action`1<UnityEditor.Build.IPreprocessBuild>,System.Collections.Generic.List`1<UnityEditor.Build.IPreprocessBuildWithReport>,System.Action`1<UnityEditor.Build.IPreprocessBuildWithReport>,bool) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/BuildPipelineInterfaces.cs:1091)
+UnityEditor.Build.BuildPipelineInterfaces:OnBuildPreProcess (UnityEditor.Build.Reporting.BuildReport) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/BuildPipelineInterfaces.cs:1123)
+UnityEditor.BuildPipeline:BuildPlayerInternal (string[],string,string,UnityEditor.BuildTargetGroup,UnityEditor.BuildTarget,int,UnityEditor.BuildOptions,string[],string[],bool)
+UnityEditor.BuildPipeline:BuildPlayer (UnityEditor.BuildPlayerOptions) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/BuildPipeline.bindings.cs:270)
+UnityEditor.BuildPipeline:BuildPlayer (string[],string,UnityEditor.BuildTarget,UnityEditor.BuildOptions) (at /Users/bokken/build/output/unity/unity/Editor/Mono/BuildPipeline/BuildPipeline.bindings.cs:171)
+CourtBuild:Mac () (at Assets/Editor/CourtBuild.cs:8)
+
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.universal@dd3d9560a6c5/Editor/BuildProcessors/URPPreprocessBuild.cs Line: 72)
+
+Importing 'GUID: 4b83569d67af61e458304325a23e5dfd - Path: Assets/Settings/PC_RPAsset.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 4b83569d67af61e458304325a23e5dfd' -> (Import Result ID: '5a3f2d67a0006a429da367a82e54956e') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=eae66dc0e7a749d738136f6c7279b2f0 DependenciesID=4bf6a9330038eed5d0bd8a03a521f404 StaticDependenciesID=71a30958c4a2140b99c5cc0eabccfcb5 
+Asset Pipeline Refresh (id=249bc7e63c54f4066b9d245dd0d88e21): Total: 0.005 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 00000000000000006100000000000000 - Path: ProjectSettings/GraphicsSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000006100000000000000' -> (Import Result ID: '2ac35e24c711f2395e6e4b21270a1bc9') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=a2dcdb8bc9503711bc0f2e2d72cfd36c DependenciesID=6531adff761450752a3d7746eda6bee1 StaticDependenciesID=9125cbce92da087834a0fd3361ae3d81 
+Importing 'GUID: 18dc0cd2c080841dea60987a38ce93fa - Path: Assets/Settings/UniversalRenderPipelineGlobalSettings.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 18dc0cd2c080841dea60987a38ce93fa' -> (Import Result ID: '2450ffcad78fc14ab471a9ce435d54f4') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=ac92a3253360087966dd104547753906 DependenciesID=cd062c6ec73f56806182798037f5c1db StaticDependenciesID=88302f9ea5f1064ae15ca6e2e0bc12b0 
+Asset Pipeline Refresh (id=f7fc06f8a47114bab9366b2dcb7f4cc3): Total: 0.008 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Found installed macOS SDK 15.2.
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aESkipCompile.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+Worker ready: AssetImportWorkerHW0 0
+ExitCode: 0 Duration: 0s785ms
+[2/3        0s] BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json
+*** Tundra build success (0.77 seconds), 1 items updated, 3 evaluated
+Asset Pipeline Refresh (id=faf9fc98bde1242eeb89fda5f19f98c4): Total: 0.026 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+[ScriptCompilation] Requested script compilation because: Recompiling scripts for player build.
+BuildPlayer: start building target 2
+Total cache size 106390340
+Total cache size after purge 106390340, took 00:00:00.0595328
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aP.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/200b0aP.dag.json" "Library/Bee/200b0aP-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+ExitCode: 4 Duration: 0s168ms
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/200b0aP-inputdata.json
+*** Tundra requires additional run (0.05 seconds), 0 items updated, 369 evaluated
+ExitCode: 0 Duration: 0s458ms
+Starting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/200b0aP.dag" --continue-on-failure --dagfilejson="Library/Bee/200b0aP.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssembliesAndTypeDB
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll" in favor of "/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+ExitCode: 0 Duration: 1s5ms
+Finished compiling graph: 475 nodes, 3647 flattened edges (3107 ToBuild, 52 ToUse), maximum node priority 230
+[345/474    0s] WriteText Library/Bee/artifacts/200b0aP.dag/Assembly-CSharp.rsp
+[401/474    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[418/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.dll
+[419/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll
+[420/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll
+[422/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll
+[423/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll
+[424/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.dll
+[426/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+[427/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.dll
+[429/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.UnifiedRayTracing.Runtime.dll
+[430/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll
+[431/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.SurfaceCache.Runtime.dll
+[432/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+[433/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll
+[434/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.dll
+[435/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll
+[436/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.PathTracing.Runtime.dll
+[437/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.dll
+[438/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll
+[439/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.dll
+[440/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.SurfaceCache.Runtime.pdb
+[441/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.UnifiedRayTracing.Runtime.pdb
+[442/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.pdb
+[443/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Burst.pdb
+[444/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.pdb
+[445/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.pdb
+[446/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.pdb
+[447/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.pdb
+[448/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.pdb
+[449/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.pdb
+[450/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.pdb
+[451/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.pdb
+[452/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.pdb
+[453/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.pdb
+[454/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.PathTracing.Runtime.pdb
+[455/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.pdb
+[456/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.pdb
+[457/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PrivateJobNested.pdb
+[458/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.pdb
+[461/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Profiling.Core.dll
+[463/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.dll
+[464/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.pdb
+[465/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.Profiling.Core.pdb
+[466/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.dll
+[467/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.pdb
+[468/474    0s] Csc Library/Bee/artifacts/200b0aP.dag/Assembly-CSharp.dll (+2 others)
+[469/474    0s] ILPostProcess Library/Bee/artifacts/200b0aP.dag/post-processed/Assembly-CSharp.dll (+pdb)
+Processing assembly Library/Bee/artifacts/200b0aP.dag/Assembly-CSharp.dll, with 129 defines and 214 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[470/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.pdb
+[471/474    0s] CopyFiles Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll
+[473/474    0s] BuildPlayerDataGenerator Library/BuildPlayerData/Player/RuntimeInitializeOnLoads.json (+1 other)
+*** Tundra build success (0.99 seconds), 51 items updated, 474 evaluated
+Total cache size 106390340
+Total cache size after purge 106390340, took 00:00:00.0348632
+Not rebuilding Data files -- no changes
+
+
+Mono dependencies included in the build
+Dependency assembly - System.Reflection.Emit.dll
+Dependency assembly - System.Threading.dll
+Dependency assembly - System.Diagnostics.Tracing.dll
+Dependency assembly - Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+Dependency assembly - System.Net.WebHeaderCollection.dll
+Dependency assembly - System.IO.dll
+Dependency assembly - System.Reflection.DispatchProxy.dll
+Dependency assembly - System.Threading.Tasks.Extensions.dll
+Dependency assembly - System.Security.Principal.dll
+Dependency assembly - System.ServiceModel.NetTcp.dll
+Dependency assembly - cscompmgd.dll
+Dependency assembly - System.Threading.Tasks.dll
+Dependency assembly - System.Text.Json.dll
+Dependency assembly - System.IO.FileSystem.dll
+Dependency assembly - System.Security.AccessControl.dll
+Dependency assembly - Unity.RenderPipeline.Universal.ShaderLibrary.dll
+Dependency assembly - Unity.RenderPipelines.Core.ShaderLibrary.dll
+Dependency assembly - System.Json.Microsoft.dll
+Dependency assembly - WebMatrix.Data.dll
+Dependency assembly - System.Net.Sockets.dll
+Dependency assembly - System.Runtime.Loader.dll
+Dependency assembly - System.Reflection.Metadata.dll
+Dependency assembly - System.Security.Cryptography.Hashing.Algorithms.dll
+Dependency assembly - Microsoft.VisualC.dll
+Dependency assembly - System.ServiceModel.dll
+Dependency assembly - System.Xml.Linq.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDsa.dll
+Dependency assembly - System.Security.Cryptography.RSA.dll
+Dependency assembly - System.Security.Cryptography.Encoding.dll
+Dependency assembly - System.Xml.XPath.XDocument.dll
+Dependency assembly - I18N.Other.dll
+Dependency assembly - System.Net.Http.WebRequest.dll
+Dependency assembly - System.Runtime.Serialization.Json.dll
+Dependency assembly - Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll
+Dependency assembly - Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll
+Dependency assembly - System.Xml.XmlDocument.dll
+Dependency assembly - System.IO.MemoryMappedFiles.dll
+Dependency assembly - Unity.RenderPipelines.GPUDriven.Runtime.dll
+Dependency assembly - System.Core.dll
+Dependency assembly - System.Web.Services.dll
+Dependency assembly - System.Data.Linq.dll
+Dependency assembly - System.ServiceModel.Discovery.dll
+Dependency assembly - System.Reactive.PlatformServices.dll
+Dependency assembly - System.Web.ApplicationServices.dll
+Dependency assembly - System.AppContext.dll
+Dependency assembly - Microsoft.Win32.Primitives.dll
+Dependency assembly - System.Net.Requests.dll
+Dependency assembly - System.Diagnostics.TraceEvent.dll
+Dependency assembly - System.Web.WebPages.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.dll
+Dependency assembly - Assembly-CSharp.dll
+Dependency assembly - System.Reactive.Interfaces.dll
+Dependency assembly - System.Drawing.Primitives.dll
+Dependency assembly - System.ServiceModel.Primitives.dll
+Dependency assembly - System.Net.dll
+Dependency assembly - I18N.MidEast.dll
+Dependency assembly - Mono.Data.Sqlite.dll
+Dependency assembly - Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll
+Dependency assembly - System.Net.WebSockets.dll
+Dependency assembly - System.Data.Services.Client.dll
+Dependency assembly - System.IO.UnmanagedMemoryStream.dll
+Dependency assembly - System.Windows.dll
+Dependency assembly - System.Deployment.dll
+Dependency assembly - System.Linq.Parallel.dll
+Dependency assembly - System.Net.Ping.dll
+Dependency assembly - Microsoft.Extensions.Logging.Abstractions.dll
+Dependency assembly - Commons.Xml.Relaxng.dll
+Dependency assembly - System.Reflection.Emit.ILGeneration.dll
+Dependency assembly - System.Net.Security.dll
+Dependency assembly - System.Globalization.Calendars.dll
+Dependency assembly - System.Reflection.Emit.Lightweight.dll
+Dependency assembly - System.Runtime.dll
+Dependency assembly - System.IdentityModel.Selectors.dll
+Dependency assembly - System.Collections.dll
+Dependency assembly - System.Net.NetworkInformation.dll
+Dependency assembly - System.Text.Encoding.Extensions.dll
+Dependency assembly - System.Diagnostics.Contracts.dll
+Dependency assembly - Microsoft.Win32.Registry.dll
+Dependency assembly - System.ValueTuple.dll
+Dependency assembly - System.Security.Cryptography.Primitives.dll
+Dependency assembly - System.Security.Cryptography.Pkcs.dll
+Dependency assembly - System.Numerics.Vectors.dll
+Dependency assembly - Microsoft.CSharp.dll
+Dependency assembly - Mono.Messaging.RabbitMQ.dll
+Dependency assembly - System.Runtime.InteropServices.dll
+Dependency assembly - System.Reactive.Providers.dll
+Dependency assembly - Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll
+Dependency assembly - SystemWebTestShim.dll
+Dependency assembly - System.Web.DynamicData.dll
+Dependency assembly - System.Text.RegularExpressions.dll
+Dependency assembly - System.Globalization.dll
+Dependency assembly - Mono.Cairo.dll
+Dependency assembly - System.Reactive.Windows.Forms.dll
+Dependency assembly - System.Net.Http.Formatting.dll
+Dependency assembly - System.Reactive.Experimental.dll
+Dependency assembly - System.Web.Routing.dll
+Dependency assembly - System.IO.FileSystem.AccessControl.dll
+Dependency assembly - System.Security.Principal.Windows.dll
+Dependency assembly - System.DirectoryServices.Protocols.dll
+Dependency assembly - Microsoft.Win32.Registry.AccessControl.dll
+Dependency assembly - CustomMarshalers.dll
+Dependency assembly - System.Reflection.TypeExtensions.dll
+Dependency assembly - System.Web.Http.WebHost.dll
+Dependency assembly - System.Runtime.Extensions.dll
+Dependency assembly - System.Diagnostics.DiagnosticSource.dll
+Dependency assembly - Unity.UnifiedRayTracing.Runtime.dll
+Dependency assembly - System.Security.Cryptography.X509Certificates.dll
+Dependency assembly - System.Security.Cryptography.Encryption.ECDiffieHellman.dll
+Dependency assembly - IBM.Data.DB2.dll
+Dependency assembly - System.Threading.Timer.dll
+Dependency assembly - System.Windows.Forms.DataVisualization.dll
+Dependency assembly - System.IO.Compression.FileSystem.dll
+Dependency assembly - System.ComponentModel.Annotations.dll
+Dependency assembly - System.Xml.XPath.XmlDocument.dll
+Dependency assembly - Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Runtime.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.Shared.dll
+Dependency assembly - System.EnterpriseServices.dll
+Dependency assembly - System.Reflection.Primitives.dll
+Dependency assembly - System.ComponentModel.dll
+Dependency assembly - I18N.West.dll
+Dependency assembly - Microsoft.Web.Infrastructure.dll
+Dependency assembly - System.Net.WebSockets.Client.dll
+Dependency assembly - System.ServiceModel.Routing.dll
+Dependency assembly - System.Workflow.ComponentModel.dll
+Dependency assembly - WindowsBase.dll
+Dependency assembly - Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+Dependency assembly - System.Runtime.CompilerServices.Unsafe.dll
+Dependency assembly - System.Runtime.Serialization.Formatters.Soap.dll
+Dependency assembly - Accessibility.dll
+Dependency assembly - System.Reflection.Context.dll
+Dependency assembly - System.ServiceModel.Web.dll
+Dependency assembly - System.Security.Cryptography.ProtectedData.dll
+Dependency assembly - System.Security.Cryptography.DeriveBytes.dll
+Dependency assembly - Microsoft.Extensions.DependencyInjection.Abstractions.dll
+Dependency assembly - Mono.Http.dll
+Dependency assembly - Microsoft.Bcl.AsyncInterfaces.dll
+Dependency assembly - System.Runtime.InteropServices.RuntimeInformation.dll
+Dependency assembly - System.Linq.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Shaders.dll
+Dependency assembly - System.Drawing.Design.dll
+Dependency assembly - System.Drawing.dll
+Dependency assembly - System.Diagnostics.Tools.dll
+Dependency assembly - System.Runtime.Serialization.Xml.dll
+Dependency assembly - Unity.Profiling.Core.dll
+Dependency assembly - System.IO.IsolatedStorage.dll
+Dependency assembly - System.Security.Cryptography.RandomNumberGenerator.dll
+Dependency assembly - System.Data.OracleClient.dll
+Dependency assembly - System.ComponentModel.TypeConverter.dll
+Dependency assembly - System.Xml.XDocument.dll
+Dependency assembly - Mono.Security.Win32.dll
+Dependency assembly - System.Json.dll
+Dependency assembly - System.Runtime.DurableInstancing.dll
+Dependency assembly - System.Net.ServicePoint.dll
+Dependency assembly - System.Runtime.Numerics.dll
+Dependency assembly - System.Data.Entity.dll
+Dependency assembly - System.Workflow.Activities.dll
+Dependency assembly - System.Threading.AccessControl.dll
+Dependency assembly - System.ServiceModel.Duplex.dll
+Dependency assembly - Mono.Parallel.dll
+Dependency assembly - System.Text.Encoding.dll
+Dependency assembly - System.Linq.Expressions.dll
+Dependency assembly - System.ComponentModel.Primitives.dll
+Dependency assembly - Mono.CompilerServices.SymbolWriter.dll
+Dependency assembly - System.Configuration.Install.dll
+Dependency assembly - Unity.PathTracing.Runtime.dll
+Dependency assembly - System.Threading.Thread.dll
+Dependency assembly - System.Threading.Tasks.Parallel.dll
+Dependency assembly - netstandard.dll
+Dependency assembly - Unity.SurfaceCache.Runtime.dll
+Dependency assembly - System.Web.Extensions.Design.dll
+Dependency assembly - Mono.CSharp.dll
+Dependency assembly - System.IO.FileSystem.Primitives.dll
+Dependency assembly - Microsoft.Build.dll
+Dependency assembly - System.Reactive.Runtime.Remoting.dll
+Dependency assembly - System.Security.Cryptography.Encryption.dll
+Dependency assembly - System.Data.Services.dll
+Dependency assembly - System.Data.Common.dll
+Dependency assembly - System.Console.dll
+Dependency assembly - System.Memory.dll
+Dependency assembly - System.Collections.NonGeneric.dll
+Dependency assembly - System.Diagnostics.FileVersionInfo.dll
+Dependency assembly - Mono.Tasklets.dll
+Dependency assembly - System.Management.dll
+Dependency assembly - System.Data.DataSetExtensions.dll
+Dependency assembly - System.Web.RegularExpressions.dll
+Dependency assembly - System.IO.Compression.dll
+Dependency assembly - System.Collections.Immutable.dll
+Dependency assembly - Mono.C5.dll
+Dependency assembly - ICSharpCode.SharpZipLib.dll
+Dependency assembly - System.Xml.ReaderWriter.dll
+Dependency assembly - Mono.Management.dll
+Dependency assembly - System.Design.dll
+Dependency assembly - System.Reactive.Observable.Aliases.dll
+Dependency assembly - System.Web.WebPages.Deployment.dll
+Dependency assembly - System.Text.Encoding.CodePages.dll
+Dependency assembly - System.ServiceModel.Internals.dll
+Dependency assembly - System.Xml.dll
+Dependency assembly - System.dll
+Dependency assembly - I18N.dll
+Dependency assembly - Mono.Messaging.dll
+Dependency assembly - Mono.Btls.Interface.dll
+Dependency assembly - System.Web.WebPages.Razor.dll
+Dependency assembly - System.Data.SqlClient.dll
+Dependency assembly - System.Runtime.Handles.dll
+Dependency assembly - System.IO.Compression.ZipFile.dll
+Dependency assembly - System.Xml.XmlSerializer.dll
+Dependency assembly - Mono.XBuild.Tasks.dll
+Dependency assembly - System.Windows.Forms.dll
+Dependency assembly - Unity.Collections.dll
+Dependency assembly - System.IO.Hashing.dll
+Dependency assembly - System.Web.Mvc.dll
+Dependency assembly - Unity.RenderPipelines.Universal.Config.Runtime.dll
+Dependency assembly - System.Text.Encodings.Web.dll
+Dependency assembly - System.Xml.Serialization.dll
+Dependency assembly - PEAPI.dll
+Dependency assembly - System.ComponentModel.Composition.dll
+Dependency assembly - Microsoft.Build.Utilities.v4.0.dll
+Dependency assembly - System.Diagnostics.TextWriterTraceListener.dll
+Dependency assembly - Mono.Posix.dll
+Dependency assembly - System.Runtime.Serialization.dll
+Dependency assembly - System.Workflow.Runtime.dll
+Dependency assembly - System.Security.Cryptography.Cng.dll
+Dependency assembly - System.ComponentModel.EventBasedAsync.dll
+Dependency assembly - RabbitMQ.Client.dll
+Dependency assembly - System.Reactive.Linq.dll
+Dependency assembly - Mono.Security.dll
+Dependency assembly - SMDiagnostics.dll
+Dependency assembly - System.Security.dll
+Dependency assembly - System.ServiceProcess.ServiceController.dll
+Dependency assembly - System.Xml.XPath.dll
+Dependency assembly - System.ComponentModel.DataAnnotations.dll
+Dependency assembly - Mono.Profiler.Log.dll
+Dependency assembly - Novell.Directory.Ldap.dll
+Dependency assembly - System.Web.Abstractions.dll
+Dependency assembly - System.Security.Claims.dll
+Dependency assembly - System.Security.Cryptography.Hashing.dll
+Dependency assembly - System.IO.FileSystem.DriveInfo.dll
+Dependency assembly - System.Web.Extensions.dll
+Dependency assembly - System.ServiceModel.Security.dll
+Dependency assembly - System.Web.dll
+Dependency assembly - System.Web.Http.SelfHost.dll
+Dependency assembly - System.Diagnostics.StackTrace.dll
+Dependency assembly - System.IdentityModel.dll
+Dependency assembly - System.Globalization.Extensions.dll
+Dependency assembly - System.Configuration.dll
+Dependency assembly - System.Transactions.dll
+Dependency assembly - System.Net.NameResolution.dll
+Dependency assembly - System.Net.Mail.dll
+Dependency assembly - System.Net.AuthenticationManager.dll
+Dependency assembly - Unity.Burst.dll
+Dependency assembly - System.Reflection.dll
+Dependency assembly - I18N.CJK.dll
+Dependency assembly - System.Dynamic.Runtime.dll
+Dependency assembly - System.Security.Cryptography.OpenSsl.dll
+Dependency assembly - System.Dynamic.dll
+Dependency assembly - System.Reactive.Core.dll
+Dependency assembly - Unity.RenderPipelines.Universal.2D.Runtime.dll
+Dependency assembly - System.ServiceModel.Http.dll
+Dependency assembly - I18N.Rare.dll
+Dependency assembly - System.Web.Mobile.dll
+Dependency assembly - System.IO.Pipes.dll
+Dependency assembly - System.Net.Cache.dll
+Dependency assembly - System.Net.Utilities.dll
+Dependency assembly - System.Security.Cryptography.Algorithms.dll
+Dependency assembly - System.Security.Cryptography.Encryption.Aes.dll
+Dependency assembly - System.Threading.ThreadPool.dll
+Dependency assembly - System.DirectoryServices.dll
+Dependency assembly - System.Reflection.Extensions.dll
+Dependency assembly - Unity.Collections.LowLevel.ILSupport.dll
+Dependency assembly - System.Collections.Specialized.dll
+Dependency assembly - System.Messaging.dll
+Dependency assembly - System.Runtime.InteropServices.WindowsRuntime.dll
+Dependency assembly - Microsoft.Build.Engine.dll
+Dependency assembly - System.Net.Primitives.dll
+Dependency assembly - System.Runtime.Serialization.Primitives.dll
+Dependency assembly - System.Resources.ResourceManager.dll
+Dependency assembly - Microsoft.Build.Framework.dll
+Dependency assembly - Microsoft.Build.Tasks.v4.0.dll
+Dependency assembly - System.Resources.Writer.dll
+Dependency assembly - System.Xml.Xsl.Primitives.dll
+Dependency assembly - System.Reactive.Debugger.dll
+Dependency assembly - Mono.Options.dll
+Dependency assembly - System.Linq.Queryable.dll
+Dependency assembly - System.Collections.Concurrent.dll
+Dependency assembly - Unity.RenderPipelines.Core.Runtime.dll
+Dependency assembly - Mono.Data.Tds.dll
+Dependency assembly - System.Net.Http.dll
+Dependency assembly - System.Threading.Overlapped.dll
+Dependency assembly - System.ServiceProcess.dll
+Dependency assembly - Mono.WebBrowser.dll
+Dependency assembly - System.Reactive.Windows.Threading.dll
+Dependency assembly - System.Resources.ReaderWriter.dll
+Dependency assembly - System.Runtime.Caching.dll
+Dependency assembly - System.Net.Http.Rtc.dll
+Dependency assembly - System.Threading.Tasks.Dataflow.dll
+Dependency assembly - System.Buffers.dll
+Dependency assembly - System.Numerics.dll
+Dependency assembly - System.Diagnostics.Debug.dll
+Dependency assembly - System.Security.Cryptography.Csp.dll
+Dependency assembly - System.Net.HttpListener.dll
+Dependency assembly - System.Web.Http.dll
+Dependency assembly - Mono.Simd.dll
+Dependency assembly - System.Diagnostics.Process.dll
+Dependency assembly - System.ServiceModel.Activation.dll
+Dependency assembly - System.IO.FileSystem.Watcher.dll
+Dependency assembly - System.Security.SecureString.dll
+Dependency assembly - System.Resources.Reader.dll
+Dependency assembly - System.Diagnostics.TraceSource.dll
+Dependency assembly - System.Runtime.CompilerServices.VisualC.dll
+Dependency assembly - System.Runtime.Remoting.dll
+Dependency assembly - monodoc.dll
+Dependency assembly - System.Data.dll
+Dependency assembly - System.Web.Razor.dll
+Dependency assembly - System.Xaml.dll
+Dependency assembly - System.ObjectModel.dll
+Dependency assembly - mscorlib.dll
+
+[  7/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/PrivacyInfo.xcprivacy
+[  8/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/DefaultPreferences.plist
+[  9/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/app.info
+[ 10/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/config
+[ 11/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/mconfig/config.xml
+[ 12/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/browscap.ini
+[ 13/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.5/settings.map
+[ 14/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.5/web.config
+[ 15/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx
+[ 16/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.5/machine.config
+[ 17/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser
+[ 18/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx
+[ 19/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.0/web.config
+[ 20/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.0/settings.map
+[ 21/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser
+[ 22/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/globalgamemanagers
+[ 23/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/2.0/web.config
+[ 24/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx
+[ 25/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Frameworks/libmono-native.dylib
+[ 26/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Frameworks/libmonobdwgc-2.0.dylib
+[ 27/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/2.0/machine.config
+[ 28/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Frameworks/libMonoPosixHelper.dylib
+[ 29/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/MainMenu.nib/designable.nib
+[ 30/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser
+[ 31/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Resources/unity default resources
+[ 32/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/4.0/machine.config
+[ 33/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/MainMenu.nib/keyedobjects.nib
+[ 34/463    0s] CopyFiles /Users/stephen/Desktop/pStarting: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/BuildPipeline/bee_backend --ipc --dagfile="Library/Bee/Player2e50d334.dag" --profile="Library/Bee/backend1.traceevents" Player
+WorkingDir: /Users/stephen/Desktop/project/game/水墨画/V05/Game
+DisplayProgressbar: Incremental Player Build
+roject/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/globalgamemanagers.assets
+[ 35/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/globalgamemanagers.assets.resS
+[ 36/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/level0
+[ 37/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/resources.assets
+[ 38/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Resources/unity_builtin_extra
+[ 39/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/RuntimeInitializeOnLoads.json
+[ 40/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/resources.assets.resS
+[ 41/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/sharedassets0.assets.resS
+[ 42/463    0s] WriteFile /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Info.plist
+[ 43/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/ScriptingAssemblies.json
+[ 46/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/sharedassets0.assets
+[ 63/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MonoBleedingEdge/etc/mono/2.0/settings.map
+[183/463    0s] MacOSCodeSignDylibCopy /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Frameworks/UnityPlayer.dylib
+[184/463    0s] AddBootConfigGUID Library/Bee/artifacts/MacStandalonePlayerBuildProgram/boot.config
+[185/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/boot.config
+[186/463    0s] UnityLinker /Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/artifacts/unitylinker_hph0.traceevents
+/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/il2cpp/build/deploy/UnityLinker --out=Library/Bee/artifacts/MacStandalonePlayerBuildProgram/ManagedStripped --include-link-xml=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/artifacts/UnityLinkerInputs/TypesInScenes.xml --include-link-xml=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/artifacts/UnityLinkerInputs/SerializedTypes.xml --include-directory=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed --include-directory=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies --include-directory=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.collections@c70d71c1212e/Unity.Collections.LowLevel.ILSupport --include-directory=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1 --include-directory=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos --include-directory=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades --rule-set=Copy --profiler-report --profiler-output-file=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/artifacts/unitylinker_hph0.traceevents --dotnetprofile=unityjit --dotnetruntime=Mono --architecture=Arm64 --platform=MacOSX --use-editor-options --engine-modules-asset-file=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/modules.asset --editor-data-file=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/artifacts/UnityLinkerInputs/EditorToUnityLinkerData.json --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/Unity.Scripting.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AIModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ARModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AccessibilityModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AdaptivePerformanceModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AndroidJNIModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AnimationModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AssetBundleModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AudioModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.BurstModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ClothModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ClusterInputModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ClusterRendererModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ContentLoadModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.CoreModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.CrashReportingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.DSPGraphModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.DirectorModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GIModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GameCenterModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GridModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.HierarchyCoreModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.HierarchyModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.HotReloadModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.IMGUIModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.IdentifiersModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ImageConversionModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InputForUIModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InputLegacyModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InputModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InsightsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.JSONSerializeModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.LocalizationModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ManagedKernelModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.MarshallingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.MathematicsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.MultiplayerModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ParticleSystemModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PerformanceReportingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.Physics2DModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PhysicsBackendPhysXModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PhysicsCore2DModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PhysicsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PropertiesModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.RenderAs2DModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ScreenCaptureModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ScriptingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SpriteMaskModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SpriteShapeModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.StreamingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SubstanceModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SubsystemsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TLSModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TerrainModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TerrainPhysicsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TetgenModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TextCoreFontEngineModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TextCoreTextEngineModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TextRenderingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TilemapModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TimelineFoundationModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.U2DRuntimeModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UIElementsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UIModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UmbraModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityAnalyticsCommonModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityAnalyticsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityConnectModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityConsentModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityCurlModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestAudioModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestTextureModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestWWWModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VFXModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VectorGraphicsModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VehiclesModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VideoModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VirtualTexturingModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.WindModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.XRModule.dll --include-unity-root-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.PathTracing.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Profiling.Core.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.SurfaceCache.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.UnifiedRayTracing.Runtime.dll --include-unity-root-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.collections@c70d71c1212e/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll --print-command-line --enable-analytics --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/Microsoft.Extensions.Logging.Abstractions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.Collections.Immutable.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.Diagnostics.DiagnosticSource.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.IO.Hashing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.Reflection.Metadata.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.Runtime.CompilerServices.Unsafe.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.Text.Encodings.Web.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/BCLExtensions/runtime/netstandard2.1/System.Text.Json.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Accessibility.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Commons.Xml.Relaxng.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/CustomMarshalers.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/I18N.CJK.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/I18N.MidEast.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/I18N.Other.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/I18N.Rare.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/I18N.West.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/I18N.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/IBM.Data.DB2.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/ICSharpCode.SharpZipLib.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.Build.Engine.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.Build.Framework.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.Build.Tasks.v4.0.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.Build.Utilities.v4.0.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.Build.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.CSharp.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.VisualC.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Microsoft.Web.Infrastructure.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Btls.Interface.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.C5.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.CSharp.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Cairo.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.CompilerServices.SymbolWriter.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Data.Sqlite.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Data.Tds.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Http.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Management.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Messaging.RabbitMQ.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Messaging.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Options.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Parallel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Posix.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Profiler.Log.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Security.Win32.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Security.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Simd.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.Tasklets.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.WebBrowser.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Mono.XBuild.Tasks.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Novell.Directory.Ldap.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/PEAPI.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/RabbitMQ.Client.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/SMDiagnostics.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ComponentModel.Composition.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ComponentModel.DataAnnotations.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Configuration.Install.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Configuration.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Core.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.DataSetExtensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.Entity.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.Linq.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.OracleClient.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.Services.Client.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.Services.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Data.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Deployment.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Design.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.DirectoryServices.Protocols.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.DirectoryServices.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Drawing.Design.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Drawing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Dynamic.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.EnterpriseServices.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.IO.Compression.FileSystem.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.IO.Compression.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.IdentityModel.Selectors.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.IdentityModel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Json.Microsoft.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Json.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Management.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Messaging.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Net.Http.Formatting.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Net.Http.WebRequest.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Net.Http.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Net.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Numerics.Vectors.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Numerics.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Core.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Debugger.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Experimental.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Interfaces.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Linq.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Observable.Aliases.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.PlatformServices.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Providers.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Runtime.Remoting.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Windows.Forms.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reactive.Windows.Threading.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Reflection.Context.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Runtime.Caching.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Runtime.DurableInstancing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Runtime.Remoting.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Runtime.Serialization.Formatters.Soap.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Runtime.Serialization.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Security.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceModel.Activation.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceModel.Discovery.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceModel.Internals.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceModel.Routing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceModel.Web.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceModel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.ServiceProcess.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Threading.Tasks.Dataflow.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Transactions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Abstractions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.ApplicationServices.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.DynamicData.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Extensions.Design.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Extensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Http.SelfHost.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Http.WebHost.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Http.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Mobile.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Mvc.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Razor.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.RegularExpressions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Routing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.Services.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.WebPages.Deployment.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.WebPages.Razor.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.WebPages.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Web.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Windows.Forms.DataVisualization.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Windows.Forms.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Windows.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Workflow.Activities.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Workflow.ComponentModel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Workflow.Runtime.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Xaml.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Xml.Linq.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Xml.Serialization.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.Xml.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/System.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/SystemWebTestShim.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/WebMatrix.Data.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/WindowsBase.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/cscompmgd.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/monodoc.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/mscorlib.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/Microsoft.Win32.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/Microsoft.Win32.Registry.AccessControl.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/Microsoft.Win32.Registry.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.AppContext.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Buffers.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Collections.Concurrent.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Collections.NonGeneric.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Collections.Specialized.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Collections.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ComponentModel.Annotations.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ComponentModel.EventBasedAsync.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ComponentModel.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ComponentModel.TypeConverter.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ComponentModel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Console.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Data.Common.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Data.SqlClient.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.Contracts.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.Debug.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.FileVersionInfo.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.Process.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.StackTrace.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.TextWriterTraceListener.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.Tools.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.TraceEvent.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.TraceSource.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Diagnostics.Tracing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Drawing.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Dynamic.Runtime.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Globalization.Calendars.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Globalization.Extensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Globalization.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.Compression.ZipFile.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.FileSystem.AccessControl.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.FileSystem.DriveInfo.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.FileSystem.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.FileSystem.Watcher.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.FileSystem.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.IsolatedStorage.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.MemoryMappedFiles.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.Pipes.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.UnmanagedMemoryStream.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.IO.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Linq.Expressions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Linq.Parallel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Linq.Queryable.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Linq.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Memory.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.AuthenticationManager.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Cache.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Http.Rtc.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.HttpListener.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Mail.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.NameResolution.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.NetworkInformation.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Ping.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Requests.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Security.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.ServicePoint.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Sockets.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.Utilities.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.WebHeaderCollection.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.WebSockets.Client.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Net.WebSockets.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ObjectModel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.DispatchProxy.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.Emit.ILGeneration.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.Emit.Lightweight.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.Emit.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.Extensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.TypeExtensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Reflection.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Resources.Reader.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Resources.ReaderWriter.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Resources.ResourceManager.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Resources.Writer.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.CompilerServices.VisualC.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Extensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Handles.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.InteropServices.RuntimeInformation.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.InteropServices.WindowsRuntime.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.InteropServices.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Loader.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Numerics.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Serialization.Formatters.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Serialization.Json.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Serialization.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.Serialization.Xml.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Runtime.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.AccessControl.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Claims.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Algorithms.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Cng.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Csp.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.DeriveBytes.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Encoding.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Encryption.Aes.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Encryption.ECDiffieHellman.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Encryption.ECDsa.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Encryption.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Hashing.Algorithms.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Hashing.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.OpenSsl.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Pkcs.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.ProtectedData.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.RSA.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.RandomNumberGenerator.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Cryptography.X509Certificates.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Principal.Windows.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.Principal.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Security.SecureString.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ServiceModel.Duplex.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ServiceModel.Http.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ServiceModel.NetTcp.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ServiceModel.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ServiceModel.Security.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ServiceProcess.ServiceController.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Text.Encoding.CodePages.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Text.Encoding.Extensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Text.Encoding.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Text.RegularExpressions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.AccessControl.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.Overlapped.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.Tasks.Extensions.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.Tasks.Parallel.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.Tasks.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.Thread.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.ThreadPool.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.Timer.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.ValueTuple.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.ReaderWriter.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.XDocument.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.XPath.XDocument.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.XPath.XmlDocument.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.XPath.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.XmlDocument.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.XmlSerializer.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Xml.Xsl.Primitives.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/netstandard.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/Unity.Scripting.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AIModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ARModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AccessibilityModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AdaptivePerformanceModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AndroidJNIModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AnimationModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AssetBundleModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.AudioModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.BurstModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ClothModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ClusterInputModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ClusterRendererModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ContentLoadModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.CoreModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.CrashReportingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.DSPGraphModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.DirectorModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GIModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GameCenterModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.GridModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.HierarchyCoreModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.HierarchyModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.HotReloadModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.IMGUIModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.IdentifiersModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ImageConversionModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InputForUIModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InputLegacyModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InputModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.InsightsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.JSONSerializeModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.LocalizationModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ManagedKernelModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.MarshallingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.MathematicsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.MultiplayerModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ParticleSystemModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PerformanceReportingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.Physics2DModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PhysicsBackendPhysXModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PhysicsCore2DModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PhysicsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.PropertiesModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.RenderAs2DModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ScreenCaptureModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ScriptingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SpriteMaskModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SpriteShapeModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.StreamingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SubstanceModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.SubsystemsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TLSModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TerrainModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TerrainPhysicsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TetgenModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TextCoreFontEngineModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TextCoreTextEngineModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TextRenderingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TilemapModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.TimelineFoundationModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.U2DRuntimeModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UIElementsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UIModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UmbraModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityAnalyticsCommonModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityAnalyticsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityConnectModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityConsentModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityCurlModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestAudioModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestTextureModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.UnityWebRequestWWWModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VFXModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VectorGraphicsModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VehiclesModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VideoModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.VirtualTexturingModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.WindModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.XRModule.dll --allowed-assembly=/Applications/Unity/Hub/Editor/6000.6.11f1/PlaybackEngines/MacStandaloneSupport/Variations/mono/Managed/UnityEngine.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Burst.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.PathTracing.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.Profiling.Core.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.2D.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.SurfaceCache.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/Bee/PlayerScriptAssemblies/Unity.UnifiedRayTracing.Runtime.dll --allowed-assembly=/Users/stephen/Desktop/project/game/水墨画/V05/Game/Library/PackageCache/com.unity.collections@c70d71c1212e/Unity.Collections.LowLevel.ILSupport/Unity.Collections.LowLevel.ILSupport.dll
+[187/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Buffers.dll
+[188/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Collections.LowLevel.ILSupport.dll
+[189/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.IO.Compression.FileSystem.dll
+[190/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll
+[191/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TextCoreFontEngineModule.dll
+[192/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.ComponentModel.Composition.dll
+[193/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TextCoreTextEngineModule.dll
+[194/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TLSModule.dll
+[195/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Drawing.dll
+[196/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.IO.Compression.dll
+[197/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TimelineFoundationModule.dll
+[198/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.VFXModule.dll
+[199/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll
+[200/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TilemapModule.dll
+[201/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.CrashReportingModule.dll
+[202/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TerrainPhysicsModule.dll
+[203/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TerrainModule.dll
+[204/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ParticleSystemModule.dll
+[205/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityAnalyticsModule.dll
+[206/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll
+[207/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.PathTracing.Runtime.dll
+[208/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.EnterpriseServices.dll
+[209/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll
+[210/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TetgenModule.dll
+[211/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.VirtualTexturingModule.dll
+[212/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.VectorGraphicsModule.dll
+[213/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll
+[214/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Memory.dll
+[215/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll
+[216/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll
+[217/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Mono.Security.dll
+[218/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.PhysicsModule.dll
+[219/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll
+[220/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll
+[221/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll
+[222/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.LocalizationModule.dll
+[223/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityConnectModule.dll
+[224/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.InputForUIModule.dll
+[225/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityConsentModule.dll
+[226/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+[227/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ClusterInputModule.dll
+[228/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Collections.Immutable.dll
+[229/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.VehiclesModule.dll
+[230/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Xml.dll
+[231/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.InsightsModule.dll
+[232/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.DSPGraphModule.dll
+[233/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll
+[234/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.DirectorModule.dll
+[235/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.RenderAs2DModule.dll
+[236/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.U2DRuntimeModule.dll
+[237/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.SurfaceCache.Runtime.dll
+[238/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.PropertiesModule.dll
+[239/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AndroidJNIModule.dll
+[240/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.SpriteMaskModule.dll
+[241/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.GameCenterModule.dll
+[242/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ClusterRendererModule.dll
+[243/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.SubsystemsModule.dll
+[244/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityWebRequestModule.dll
+[245/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Reflection.Metadata.dll
+[246/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ImageConversionModule.dll
+[247/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UIModule.dll
+[248/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AIModule.dll
+[249/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.GIModule.dll
+[250/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Runtime.Serialization.dll
+[251/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Runtime.CompilerServices.Unsafe.dll
+[252/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ClothModule.dll
+[253/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Configuration.dll
+[254/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UmbraModule.dll
+[255/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ARModule.dll
+[256/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.XRModule.dll
+[257/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.InputModule.dll
+[258/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AudioModule.dll
+[259/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.VideoModule.dll
+[260/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.HierarchyModule.dll
+[261/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.BurstModule.dll
+[262/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityCurlModule.dll
+[263/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UIElementsModule.dll
+[264/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.HotReloadModule.dll
+[265/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.IMGUIModule.dll
+[266/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Profiling.Core.dll
+[267/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.SubstanceModule.dll
+[268/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll
+[269/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll
+[270/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.StreamingModule.dll
+[271/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AnimationModule.dll
+[272/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ScriptingModule.dll
+[273/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.HierarchyCoreModule.dll
+[274/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AccessibilityModule.dll
+[275/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.TextRenderingModule.dll
+[276/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ManagedKernelModule.dll
+[277/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.Physics2DModule.dll
+[278/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.JSONSerializeModule.dll
+[279/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll
+[280/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ScreenCaptureModule.dll
+[281/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/netstandard.dll
+[282/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.UnifiedRayTracing.Runtime.dll
+[283/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll
+[284/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Burst.dll
+[285/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.PhysicsCore2DModule.dll
+[286/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.dll
+[287/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.dll
+[288/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Data.dll
+[289/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Security.dll
+[290/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Core.dll
+[291/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/mscorlib.dll
+[292/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Assembly-CSharp.dll
+[293/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Numerics.dll
+[294/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Net.Http.dll
+[295/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll
+[296/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Scripting.dll
+[297/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.PerformanceReportingModule.dll
+[298/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Core.Runtime.dll
+[299/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Xml.Linq.dll
+[300/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.GridModule.dll
+[301/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.SpriteShapeModule.dll
+[302/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.IdentifiersModule.dll
+[303/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.WindModule.dll
+[304/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll
+[305/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AssetBundleModule.dll
+[306/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.ServiceModel.Internals.dll
+[307/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/I/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Burst/Client/bcl/bcl.dll exited after 2251 ms.
+stdout:
+Starting 1 library requests
+Completed library /Users/stephen/Desktop/project/game/?????????/V05/Game/Library/BurstCache/macOS-Arm/b5f90676bef9eef131ef10f7907d8dda.bundle with result FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch,FoundInCacheModuleHashMatch
+Total end-to-end time      :      2170ms
+Peak physical memory usage :     0.000 B
+Peak virtual memory usage  :     0.000 B
+Peak paged memory usage    :     0.000 B
+Done
+stderr:
+
+nkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.CoreModule.dll
+[308/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.Collections.dll
+[309/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.ContentLoadModule.dll
+[310/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.InputLegacyModule.dll
+[311/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Transactions.dll
+[312/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/System.Data.DataSetExtensions.dll
+[313/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll
+[314/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.MultiplayerModule.dll
+[315/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll
+[316/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll
+[333/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll
+[335/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.MathematicsModule.dll
+[353/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll
+[371/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.MarshallingModule.dll
+[372/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll
+[377/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/Resources/Data/Managed/UnityEngine.AdaptivePerformanceModule.dll
+[458/463    0s] ExtractUsedFeatures Library/Bee/artifacts/MacStandalonePlayerBuildProgram/Features/Assembly-CSharp-FeaturesChecked.txt
+[459/463    2s] GenerateNativePluginsForAssemblies Library/Bee/artifacts/MacStandalonePlayerBuildProgram/AsyncPluginsFromLinker
+[460/463    0s] CopyFiles /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06_BackUpThisFolder_ButDontShipItWithYourGame/lib_burst_generated/lib_burst_generated.txt
+[461/463    0s] MacOSCodeSignDylibCopy /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/PlugIns/lib_burst_generated.bundle
+[462/463    0s] MacOSCodeSignBundleInPlace /Users/stephen/Desktop/project/game/水墨画/V05/Builds/InkCourt06.app/Contents/MacOS/InkCourt (+1 other)
+*** Tundra build success (2.96 seconds), 184 items updated, 463 evaluated
+ExitCode: 0 Duration: 2s977ms
+
+-------------------------------------------------------------------------------
+Build Report
+Information on used Assets is not available, since player data was not rebuilt.
+Do a clean build to view the Asset build report information.
+-------------------------------------------------------------------------------
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 33 unused Assets / (0.6 MB). Loaded Objects now: 3848.
+Memory consumption went from 507.8 MB to 507.1 MB.
+Total: 6.375791 ms (FindLiveObjects: 0.201792 ms CreateObjectMapping: 0.049459 ms MarkObjects: 5.550334 ms  DeleteObjects: 0.521334 ms)
+
+Build Finished, Result: Success.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.329 ms
+	Integration:            4.819 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.006 ms
+	Total Operation Time:   5.155 ms
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 3847.
+Memory consumption went from 504.4 MB to 504.4 MB.
+Total: 5.585583 ms (FindLiveObjects: 0.178292 ms CreateObjectMapping: 0.028500 ms MarkObjects: 5.317958 ms  DeleteObjects: 0.005708 ms)
+
+Total cache size 106390340
+Total cache size after purge 106390340, took 00:00:00.0482096
+Launching external process: /Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/Scripting/il2cpp/build/deploy/Analytics
+##utp:{"success":true,"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797324439029,"processId":11580,"steps":[{"description":"Call PrepareForBuild callbacks","duration":3},{"description":"Call internal build started callbacks","duration":0},{"description":"Preprocess Player","duration":78},{"description":"Save scenes before build","duration":0},{"description":"Prepare For Build","duration":28},{"description":"ProducePlayerScriptAssemblies","duration":2615},{"description":"Verify Build setup","duration":55},{"description":"Prepare assets for target platform","duration":1},{"description":"Prepare splash screen","duration":0},{"description":"Run script only build","duration":15},{"description":"Build scripts DLLs","duration":4},{"description":"Postprocess built player","duration":3194},{"description":"Call Post-Process callbacks","duration":37}],"duration":6030}
+Thread 0xc614b7000 may have been prematurely finalized
+Thread 0xc61987000 may have been prematurely finalized
+Batchmode quit successfully invoked - shutting down!
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+Thread 0x17d807000 may have been prematurely finalized
+Thread 0x17d91f000 may have been prematurely finalized
+Thread 0x17d893000 may have been prematurely finalized
+Thread 0x17da37000 may have been prematurely finalized
+Thread 0x17dac3000 may have been prematurely finalized
+Thread 0x17d9ab000 may have been prematurely finalized
+Thread 0x17db4f000 may have been prematurely finalized
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-stephen-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-stephen channel disconnected successfully.
+Shut down UDS service system complete
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+debugger-agent: Unable to listen on 41
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
+[Package Manager] Server process was shutdown

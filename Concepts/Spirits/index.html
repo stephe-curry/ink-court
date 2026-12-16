@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>墨灵 · 形态研究</title>
+<style>
+body{background:#faf7f0;color:#302c25;margin:3vw;font:16px system-ui}header,nav,label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}h1,b{font-family:Songti SC,serif;letter-spacing:.1em}h1{font-size:26px}button{cursor:pointer;border:1px solid #bdb29f;color:inherit;background:none;font:inherit;padding:6px 12px;border-radius:3px}button[aria-pressed=true]{background:#943e2e;color:white}input{accent-color:#943e2e}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--size,280px)),1fr));gap:18px;margin:24px 0}a{color:inherit;text-decoration:none}div{aspect-ratio:1;overflow:hidden;margin-bottom:8px}img{width:204%;display:block;transform:translate(var(--x),var(--y))}small{color:#806d52}
+</style>
+<header><h1>墨灵 · 七种形态</h1><nav><button>常态</button><button>移动</button><button>吸附</button><button>后期</button><button>全部</button></nav><label>小图<input type=range min=120 max=560 value=280>大图</label></header>
+<main></main><small>左右方向键切换状态　·　点击角色查看原图　·　静态概念研究</small>
+<script>
+const names=['墨团子','墨灵小兽','水墨锦鲤','墨灵面具','朱砂之心','墨灵小仙','朱砂墨团子'];
+names.forEach((n,i)=>{const c='ABCDEFG'[i];document.querySelector('main').insertAdjacentHTML('beforeend','<a target="_blank" href="'+c+'.png"><div><img src="'+c+'.png" alt="'+n+'"></div><b>'+c+'　'+n+'</b></a>')});
+let active=3;const buttons=[...document.querySelectorAll('button')];
+function show(i){active=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.querySelectorAll('img').forEach(im=>{im.style.width=i===4?'100%':'204%';im.style.setProperty('--x',i===4?'0%':i%2?'-50.5%':'-0.5%');im.style.setProperty('--y',i===4?'0%':i>=2?'-50.5%':'-0.5%')})}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));onkeydown=e=>{if(e.target.tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key))show((active+(e.key==='ArrowLeft'?4:1))%5)};document.querySelector('input').oninput=e=>document.body.style.setProperty('--size',e.target.value+'px');show(3)
+</script></html>

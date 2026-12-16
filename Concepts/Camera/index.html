@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>竹林交锋 · D2 镜头对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(95%,1540px);padding:18px 0;background:#f8f5ee;color:#292925;font:15px system-ui}header,nav,label,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font:600 25px 'Songti SC',serif;letter-spacing:3px;margin:0}em{font:13px system-ui;letter-spacing:1px;color:#a43b2c}button{border:1px solid #c9c1b2;padding:7px 13px;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:3px}button[aria-pressed=true],button:hover{background:#843126;color:white}main{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin:18px 0}figure{margin:0;min-width:0}div{position:relative;aspect-ratio:1672/941;overflow:hidden;background:#eee7d9;cursor:zoom-in}img{display:block;width:100%;transform-origin:50% 51%;transform:scale(var(--z));pointer-events:none}figcaption{margin-top:6px;display:flex;align-items:center;gap:12px}b{color:#963726;font:600 19px Georgia}small,footer{color:#70695f;font-size:13px}small{margin-left:auto}section{border-top:1px solid #ccc4b7;padding:14px 0}input{accent-color:#963726;width:min(45vw,420px)}output{color:#963726;min-width:55px}a{color:#843126}.solo{display:block;width:min(100%,calc((100vh - 212px)*1.777));margin:16px auto}.solo div{cursor:zoom-out}footer{line-height:1.6}@media(max-width:850px){main{grid-template-columns:1fr}nav{gap:4px}button{padding:6px 9px}small{font-size:12px}.solo{width:100%}}
+</style>
+<header><h1>竹林交锋　<em>D2 / 取景研究</em></h1><nav><button>四档对比</button><button>群战</button><button>常规</button><button>探索</button><button>单挑</button></nav></header>
+<main></main>
+<section><label>人物占高 <input type="range" min="12" max="30" value="15" step=".5"><output>15%</output></label><button id="reset">恢复四档</button></section>
+<footer><span>同一张概念图按帽顶至脚底估算占高。点击画面放大或返回，按 1–4 切换，Esc 返回。</span><a href="D2-bamboo.png">查看原图 ↗</a></footer>
+<script>
+const stages=[[12,'群战','观察四周来敌'],[15,'常规战斗','兼顾侧翼与剑弧'],[18,'探索','观察衣摆与朝向'],[22,'单挑','观察命中点与动作']],main=document.querySelector('main'),range=document.querySelector('input'),out=document.querySelector('output'),btn=[...document.querySelectorAll('nav button')];
+function draw(k=0,p=15){
+let values=k===0?stages:k===5?[[p,'自由取景','拖动滑杆调整']]:[stages[k-1]];
+main.className=k?'solo':'';
+main.innerHTML=values.map(([n,title,note],i)=>'<figure><div style="--z:'+n/12+'" onclick="draw('+(k?0:i+1)+')"><img alt="D2 竹林交锋 '+title+'" src="D2-bamboo.png"></div><figcaption><b>'+n+'%</b>'+title+'<small>'+note+'</small></figcaption></figure>').join('');
+range.value=k?values[0][0]:15;out.value=k?range.value+'%':'对比中';btn.forEach((b,i)=>b.setAttribute('aria-pressed',k===i))
+}
+btn.forEach((b,i)=>b.onclick=()=>draw(i));range.oninput=()=>draw(5,+range.value);document.querySelector('#reset').onclick=()=>draw();onkeydown=e=>{if(e.key==='Escape')draw();else if(/^[1-4]$/.test(e.key))draw(+e.key)};draw()
+</script></html>

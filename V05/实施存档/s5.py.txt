@@ -1,0 +1,58 @@
+from pathlib import Path as P
+a=P('Game/Assets')
+p=a/'Puppet.cs'
+s=p.read_text().replace('    public Vector3 Tip=>edge.position+edge.up*1.105f;', '''    Vector3 shoulder,forearmOffset,gripOffset;
+    float edgeLength;''')
+s=s.replace('            edge.localScale=new Vector3(1.41f,1.1f,1.7f);','''            edge.localScale=new Vector3(1.41f,1.1f,1.7f);
+            shoulder=joints["ArmR"].localPosition;
+            forearmOffset=joints["ElbowR"].localPosition;
+            gripOffset=edge.localPosition;
+            edgeLength=edge.GetComponent<MeshFilter>().sharedMesh.bounds.max.y*edge.localScale.y;''')
+s=s.replace('float depth=SetTorso(time,cycle,run,reach,lunge,load,turn,recoil);','''float depth=Torso(time,cycle,run,reach,lunge,load,turn,recoil,out var center,out var rotation);
+        joints["Waist"].SetLocalPositionAndRotation(center,rotation);''')
+s=s.replace('        rightHand.Shape(','''        ApplyArm(joints["ArmR"],joints["ElbowR"],grip);
+        edge.rotation=root.rotation*grip.wrist;
+        rightHand.Shape(''')
+i=s.index('    // Only');j=s.index('        float depth=Clamp01',i)
+s=s[:i]+'''    // Pure actor-space chain, including the mesh scale. No scene writes
+    // during high-frequency sampling and no integration of clothing here.
+    public Vector3 SampleTip(float time,float angle,float lift,float lunge,float turn,float recoil){
+        Torso(time,0,0,1,lunge,1-lunge,turn,recoil,out var center,out var waist);
+        var grip=SwordArm(0,0,angle,lift,1,lunge,1-lunge);
+        return center+waist*shoulder+grip.upper*forearmOffset+grip.lower*gripOffset
+            +grip.wrist*(Vector3.up*edgeLength);
+    }
+    static float Torso(float time,float cycle,float run,float reach,float lunge,float load,float turn,float recoil,
+                       out Vector3 center,out Quaternion rotation){
+'''+s[j:]
+s=s.replace('        waist.localPosition=', '        center=').replace('        waist.localRotation=', '        rotation=').replace('    CourtArm.Pose SwordArm','    static CourtArm.Pose SwordArm').replace('        ApplyArm(joints["ArmR"],joints["ElbowR"],grip);\n        // Align','        // Align').replace('        edge.rotation=root.rotation*grip.wrist;\n        return grip;', '        return grip;')
+s=s.replace('Vector3 arm=Vector3.Slerp(relaxed,extended,reach);','Vector3 arm=reach>=1?extended:Vector3.Slerp(relaxed,extended,reach);')
+p.write_text(s)
+p=a/'Combat.cs'
+s=p.read_text()
+s=s.replace('                for(int i=0;i<=steps;i++){','''                var facing=Quaternion.LookRotation(me.dir);
+                float recoil=Max(0,me.hurt-dt)*4;
+                for(int i=0;i<=steps;i++){''')
+i=s.index('                    me.rig.root.position');j=s.index('                    trail.Add(ink',i)
+s=s[:i]+'''                    var origin=Bound(attackStart+me.dir*(approach*lunge));
+                    var tip=origin+facing*me.rig.SampleTip(clock,sweep,slope,lunge,TurnAngle(sweep,lunge),recoil);
+                    float phase=InverseLerp(cut.start,cut.end,sweep);
+                    // A small dry-brush flare, zero at the centre of the cut.
+                    float flare=.028f*Sin(PI*sweep/cut.start);
+                    var ink=tip+Vector3.ProjectOnPlane(tip-origin,Vector3.up).normalized*flare;
+'''+s[j:]
+i=s.index('            struck.Add(e);');j=s.index('        }\n    }\n    bool fullPower;',i)
+s=s[:i]+'''            ResolveContact(e,delta,cut);
+        }
+    }
+
+    // Per-target interruption and spray, one shared accent for the cut.
+    void ResolveContact(Fighter e,Vector3 delta,Cut cut){
+'''+''.join(l[4:] for l in s[i:j].replace('if(hit)continue;', 'if(hit)return;').splitlines(True))+'''    }
+    bool fullPower;
+}
+'''
+p.write_text(s)
+p=a/'Stroke.cs'
+s=p.read_text().replace('(.018f+pressure*tip*pulse)*1.33f','(.018f+pressure*tip*pulse)*1.17f')
+p.write_text(s)

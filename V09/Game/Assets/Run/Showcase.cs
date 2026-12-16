@@ -1,0 +1,99 @@
+using UnityEngine;
+using System.Collections;
+using System.IO;
+using static UnityEngine.Mathf;
+public partial class Court {
+    bool showcase;
+    void Tableau(int scene){
+        comparisonLayout=false;
+        // Build one actual wave per shot without constructing and discarding two starter waves.
+        campaign=true;seed=27;rolls=new(27);bag.Clear();bag.Take(new[]{2,5,29,41,23}[scene]);
+        path=1;room=2;duel=seedCoins=slain=0;ResetRun();me.hp=bag.maxHp;
+        clock=0;crit=charging=ended=false;shake=0;Enter(0);me.p=P(-2,0);aim=me.dir=Vector3.right;
+        visualYaw=90;me.rig.root.position=me.p;
+        foreach(var enemy in mob){Variant(enemy,0);enemy.rig.root.localScale=Vector3.one;}
+        if(scene==0){Take(40);bag.coins=110;Fund();}
+        if(scene==1){Take(20);Take(42);}
+        if(scene==2)Take(34);
+        if(scene==3)Take(39);
+        if(scene==4){Take(13);Take(2);Take(11);}
+        notice=-10;
+        for(int i=0;i<mob.Count;i++){
+            var e=mob[i];
+            e.wait=.28f+.19f*i;e.hp=e.maxLife=scene==4?3:scene==2?(i%2==0?5:10):9;
+            e.p=P(.1f+1.71f*(i%3),i==0?0:i<4?(i%2==0?1.8f:-1.8f):i==4?3.2f:i==5?-3.2f:0);
+            if(scene==1)e.p=me.p+Rot(Vector3.right,i*49)*3.6f;
+            if(scene==4&&i==0)e.hp=1;
+            if(scene==4&&i>2)e.hp=10;
+        }
+        framing=5.5f;
+    }
+    void Perform(int scene,int tick){
+        var e=Near(me.p);
+        if(e!=null)aim=Unit(e.p-me.p);
+        if(tick==0)Begin(scene==1?4:scene==2?5:scene==4?6:0);
+        if(attack<=0&&freeze<=0&&dash<=0&&e!=null){
+            if(tick>98&&scene==1)Begin(5);
+            else if(scene==2)Begin(eyeUntil>elapsed?5:4);
+            else if((e.p-me.p).magnitude<2.6f)Begin(combo);
+        }
+        Simulate(1/60f,e!=null&&(e.p-me.p).magnitude>2?aim:Vector3.zero,false);
+    }
+    IEnumerator Showcase(){
+        source.mute=true;shakeEnabled=true;
+        Time.captureFramerate=60;
+        mixdown=new float[44100*15];recording=true;
+        var capture=new Texture2D(1280,720,TextureFormat.RGB24,false);
+        var end=new WaitForEndOfFrame();
+        var data=new byte[1280*720*3];
+        using(var file=File.Create(Out("s27.rgb"))){
+            for(int n=0;n<900;n++){
+                sampleStart=n*735;
+                int scene=n/180,k=n%180;
+                if(k==0)Tableau(scene);
+                Perform(scene,k);
+                yield return end;
+                capture.ReadPixels(new Rect(0,0,1280,720),0,0,false);
+                capture.GetRawTextureData<byte>().CopyTo(data);
+                file.Write(data,0,data.Length);
+                yield return null;
+            }
+        }
+        recording=false;
+        using(var audio=new BinaryWriter(File.Create(Out("s27.pcm"))))
+            foreach(float x in mixdown)audio.Write((short)(30000*Clamp(x,-1,1)));
+        Destroy(capture);Debug.Log("SHOWCASE 900");Application.Quit();
+    }
+    IEnumerator MeasureCuts(){
+        var timing=new FrameTiming[1];
+        var gpus=new System.Collections.Generic.List<double>(1200);
+        float worst=0;
+        // Hold the samples until the last frame. Disk I/O is not part of combat.
+        var samples=new (float ms,double gpu,double us,int collections)[1200];
+        for(int j=0;j<20;j++){
+                for(int k=0;k<60;k++){
+                    int before=System.GC.CollectionCount(0);
+                    long start=System.Diagnostics.Stopwatch.GetTimestamp();
+                    if(k==0)Tableau(j%5);
+                    Perform(j%5,k);
+                    double us=(System.Diagnostics.Stopwatch.GetTimestamp()-start)*1e6/System.Diagnostics.Stopwatch.Frequency;
+                    FrameTimingManager.CaptureFrameTimings();
+                    yield return null;
+                    double gpu=FrameTimingManager.GetLatestTimings(1,timing)>0?timing[0].gpuFrameTime:0;
+                    float ms=Time.unscaledDeltaTime*1000;
+                    if(gpu>0)gpus.Add(gpu);
+                    worst=Max(worst,ms);
+                    samples[j*60+k]=(ms,gpu,us,System.GC.CollectionCount(0)-before);
+                }
+        }
+        using(var file=new StreamWriter(Out("s27-frames.csv"))){
+            file.WriteLine("scene,frame,interval,gpu,us,collections");
+            for(int i=0;i<samples.Length;i++)
+                file.WriteLine($"{i/60},{i%60},{samples[i].ms:F3},{samples[i].gpu:F5},{samples[i].us:F3},{samples[i].collections}");
+        }
+        gpus.Sort();
+        double p95=gpus.Count>0?gpus[CeilToInt(gpus.Count*.95f)-1]:999;
+        Test($"720p first strikes GPU P95 {p95:F3}",gpus.Count>1100&&p95<=6);
+        Test($"worst interval {worst:F3}",worst<=22);
+    }
+}

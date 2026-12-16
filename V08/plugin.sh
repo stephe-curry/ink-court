@@ -1,0 +1,1 @@
+clang++ -arch arm64 -arch x86_64 -std=c++17 -dynamiclib -framework Metal -framework Foundation -I/Applications/Unity/Hub/Editor/6000.6.11f1/Unity.app/Contents/Resources/PluginAPI MetalTime.mm -o Scratch/libMetalTime.dylib && mkdir -p Game/Assets/Plugins && cp Scratch/libMetalTime.dylib Game/Assets/Plugins/
