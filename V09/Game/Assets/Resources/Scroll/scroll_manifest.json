@@ -1,0 +1,23 @@
+{
+  "version": "s3a-3seg-bright",
+  "totalWidth": 3232,
+  "height": 756,
+  "viewportWidth": 1344,
+  "paperLinear": [0.90466, 0.83880, 0.73791],
+  "combatMist": 0.90,
+  "tiles": [
+    { "name": "tile_00", "width": 1088 },
+    { "name": "tile_01", "width": 1088 },
+    { "name": "tile_02", "width": 1056 }
+  ],
+  "stops": [
+    { "room": 1, "scrollPx": 0,    "realm": "烟坡孤亭", "transition": "none",  "duration": 0.0 },
+    { "room": 2, "scrollPx": 180,  "realm": "烟坡孤亭", "transition": "roll",  "duration": 0.9 },
+    { "room": 3, "scrollPx": 1160, "realm": "烟江渡口", "transition": "ferry", "duration": 5.0 },
+    { "room": 4, "scrollPx": 1380, "realm": "烟江渡口", "transition": "roll",  "duration": 0.9 },
+    { "room": 5, "scrollPx": 1888, "realm": "盘崖云海", "transition": "leap",  "duration": 2.2 },
+    { "room": 6, "scrollPx": 1888, "realm": "盘崖云海", "transition": "roll",  "duration": 0.9 },
+    { "room": 7, "scrollPx": 1888, "realm": "盘崖云海", "transition": "roll",  "duration": 0.9 },
+    { "room": 8, "scrollPx": 1888, "realm": "云崖刀宗", "transition": "roll",  "duration": 0.9 }
+  ]
+}

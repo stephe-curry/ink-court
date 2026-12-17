@@ -11,7 +11,8 @@ public partial class Court {
         style.normal.textColor=color;GUI.Label(new Rect(x,y,w,44),s,style);
     }
     void OnGUI(){
-        if(showcase)return;
+        if(admiring)return;
+        if(showcase&&page!=Page.Travel&&room!=8)return;
         if(!font)font=Font.CreateDynamicFontFromOSFont(new[]{"Songti SC","PingFang SC","Microsoft YaHei","Arial"},28);
         float scale=Screen.height/720f;
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
@@ -19,7 +20,6 @@ public partial class Court {
         var dark=new Color(.09f,.08f,.08f);var red=new Color(.62f,.12f,.07f);
         if(campaign){RunUI(w);Brocade(w);return;}
         if(!review&&!plum&&!pure)Brocade(w);
-        if(!review)GoldCaption(scale);
         GUI.color=new Color(.99f,.955f,.9f,.87f);GUI.DrawTexture(new Rect(24,22,review||hidden||pure?216:177+25*bag.maxHp,46),Texture2D.whiteTexture);GUI.color=Color.white;
         for(int i=0;i<bag.maxHp;i++)TextAt(31+i*25,20,24,i<me.hp?"●":"○",21,dark);
         TextAt(31+25*bag.maxHp,22,80,"瞬  "+charges,17,red);
@@ -39,15 +39,34 @@ public partial class Court {
     bool recording;
     int sampleStart;
     float[] mixdown;
-    void RecordEffect(AudioClip clip,float gain){
+    void DuckMixdown(float seconds,float level){
+        if(!recording||mixdown==null)return;
+        int len=Min((int)(44100*seconds),mixdown.Length-sampleStart);
+        for(int i=0;i<len;i++){
+            float u=(float)i/Max(1,len);
+            float mult=Lerp(level,1f,SmoothStep(0f,1f,InverseLerp(.82f,1f,u)));
+            mixdown[sampleStart+i]*=mult;
+        }
+    }
+    void RecordEffect(AudioClip clip,float gain,float pitch=1f){
+        if(!clip||mixdown==null)return;
         float[] samples=new float[clip.samples];clip.GetData(samples,0);
-        for(int i=0;i<samples.Length&&sampleStart+i<mixdown.Length;i++)mixdown[sampleStart+i]+=samples[i]*gain;
+        float p=Clamp(pitch,.5f,2f);
+        int outLen=(int)(samples.Length/p);
+        for(int i=0;i<outLen&&sampleStart+i<mixdown.Length;i++){
+            float src=i*p;
+            int i0=(int)src;
+            if(i0>=samples.Length-1)break;
+            float frac=src-i0;
+            float val=samples[i0]*(1f-frac)+samples[i0+1]*frac;
+            mixdown[sampleStart+i]+=val*gain;
+        }
     }
     void Check(string label,bool pass){
         if(!pass){Debug.LogError("FAIL "+label);Application.Quit(2);}
         else Debug.Log("PASS "+label);
     }
-    string ReviewPath(string name)=>Path.Combine(Directory.GetParent(Application.dataPath).Parent.Parent.FullName,"Logs/ReviewS27",name);
+    string ReviewPath(string name)=>Path.Combine(Directory.GetParent(Application.dataPath).Parent.Parent.FullName,"Logs/ReviewS3a",name);
     void CheckDirections(int hz){
         float dt=1f/hz;
         Vector2 mouse=new Vector2(240,260);

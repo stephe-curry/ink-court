@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 public partial class Court {
     enum Signal { OnSheathe,OnSwing,OnHit,OnCrit,OnKill,OnDash,OnDashThrough,OnPerfectEvade,OnHurt,OnMoveStep,OnSpendCoin,OnCast }
-    enum Shape { Slash,Line,Blade,Seek,Butterfly,Field,Sweep,Contact,Parry,Lotus,Decoy,Return,Thunder,Vortex,Collision,Relay,Rend,Soak }
+    enum Shape { Slash,Line,Blade,Seek,Butterfly,Field,Sweep,Contact,Parry,Lotus,Decoy,Return,Phoenix,Vortex,Collision,Relay,Rend,Soak }
     sealed class Chain {
         static long serial;
         public readonly long chainId=++serial;

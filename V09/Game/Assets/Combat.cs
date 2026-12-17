@@ -69,6 +69,22 @@ public partial class Court {
         }
     }
 
+    // Enhanced roguelike whip-snap presentation curve (Pow 2.9+ snap + elastic overshoot + crisp poised settle).
+    // V06 -inkReview keeps cut.Sweep/Blade untouched so 30/60/120Hz regression stays bit-identical.
+    float VisualSweep(Cut cut,float t){
+        if(!Enhanced)return cut.Sweep(t);
+        if(t<=cut.wind)return cut.start;
+        if(t<=cut.contact){
+            float u=Clamp01((t-cut.wind)/Max(.001f,cut.contact-cut.wind));
+            float power=move<2?2.95f:move==2?3.15f:2.85f;
+            return cut.start*(1f-Pow(u,power));
+        }
+        float q=Clamp01((t-cut.contact)/Max(.001f,cut.exit-cut.contact));
+        float whip=1f-Pow(1f-q,3.1f);
+        // Subtle whip-snap overshoot at peak release that settles crisply into zanshin (定势残心).
+        float overshoot=(move>=2?11f:7.5f)*Sign(cut.end)*Sin(q*PI)*(1f-q);
+        return cut.end*whip+overshoot;
+    }
     // Body compression is independent of root travel and damage timing.
     float Compression(Cut cut,float t){
         if(move==0)return SmoothStep(0,1,InverseLerp(.022f,.099f,t));
@@ -121,15 +137,21 @@ public partial class Court {
                 me.dir=aim;Approach();
             }
             float finish=SmoothStep(0,1,InverseLerp(cut.exit,cut.duration,t));
-            float follow=1-finish;
+            bool held=Enhanced&&move>=3&&!carry&&t>cut.exit;
+            float settle=held?SmoothStep(0,1,InverseLerp(.34f,1f,finish)):finish;
+            float follow=1-settle;
             float progress=cut.Drive(t);
             float pressure=Compression(cut,t);
             load=wind*(1-pressure)*follow;
             drive=pressure*follow;
             me.p=Bound(attackStart+me.dir*(approach*progress));
-            float sweepAngle=cut.Sweep(t);
+            float sweepAngle=VisualSweep(cut,t);
             angle=sweepAngle;
-            if(t>cut.exit)angle=Lerp(cut.end,move==2?-329:31,finish);
+            if(t>cut.exit){
+                // Crisp zanshin hold on the opening fraction of recovery before returning to guard.
+                float settleT=held?settle:Enhanced?SmoothStep(0,1,InverseLerp(.22f,1f,finish)):finish;
+                angle=Lerp(cut.end,move==2?-329:31,settleT);
+            }
             reach=Lerp(.06f,1,Min(wind,follow));
             lift=Elevation(cut,sweepAngle);
             float rest=move==2&&t>cut.exit?-367:-7;
@@ -158,11 +180,10 @@ public partial class Court {
             }
             if(t>cut.exit)lift*=carry?1-SmoothStep(0,1,InverseLerp(cut.exit+.034f,cut.duration,t)):follow;
 
-            drift=Lerp(drift,Sign(cut.start)*70*drive,1-Exp(-23*dt));
+            drift=Lerp(drift,Sign(cut.start)*(Enhanced?(move>=2?118f:92f):70f)*drive,1-Exp(-26*dt));
 
             if(t>=cut.wind&&before<cut.wind){
-                trail=CutStroke(cut.width*(Enhanced&&move>=2?1.58f:1)*(Raging&&move<3?2.35f:1),move==0?.18f:move==1?.24f:.375f,move<3?move:-1);strokes.Add(trail);
-                if(Enhanced&&(move>=2||crit))trail.Mineral(Dye(move==2?2:29),.72f);
+                trail=CutStroke(cut.width*(Enhanced&&move>=2?1.38f:1)*(Raging&&move<3?2.35f:1),move==0?.18f:move==1?.24f:.375f,Enhanced&&(move==6||crit&&move<2)?2:move<3?move:-1);strokes.Add(trail);
             }
             if(trail!=null){
                 // Use a higher sample rate than the simulation for a smooth curved tip path.
@@ -172,7 +193,7 @@ public partial class Court {
                 float recoil=Max(0,me.hurt-dt)*4;
                 for(int i=0;i<=steps;i++){
                     float time=Lerp(start,until,(float)i/steps);
-                    float sweep=cut.Sweep(time);
+                    float sweep=VisualSweep(cut,time);
                     float slope=Elevation(cut,sweep);
                     float lunge=cut.Drive(time);
                     var origin=Bound(attackStart+me.dir*(approach*lunge));
@@ -196,7 +217,7 @@ public partial class Court {
                 float tension=.42f+.58f*Clamp01(hold);
                 load=draw*tension;angle=Lerp(31,64+62*tension,draw);
                 reach=Lerp(.06f,.38f,draw);twist=Lerp(-7,41*tension,draw);lift=-.3f*draw;
-                if(hold>=.95f&&chargePulse==0){chargePulse=1;Play(3,0);}
+                if(hold>=.95f&&chargePulse==0){chargePulse=1;if(Enhanced)ColdSpark();else Play(3,0);}
                 if(hold>.12f){
                     var v=Rot(me.dir,clock*620);
                     var m=Mark(.17f);
@@ -219,9 +240,10 @@ public partial class Court {
         }
         poseReady=true;
         lastPose=new Posture{angle=angle,twist=twist,drive=drive,reach=reach,load=load,lift=lift};
-        me.rig.Hero(clock,me.step,Quaternion.Inverse(me.rig.root.rotation)*walk*run,angle,lift,reach,drive,load,twist,me.hurt*4,drift);
-        me.rig.FollowThrough(dt,visualYaw,twist,drive,run);
-        me.rig.Flutter(dt,clock,Clamp01(run+drive+load*.3f));
+        float drama=Enhanced?(swinging?(move>=2?1f:.76f):charging?.88f:0f):0f;
+        me.rig.Hero(clock,me.step,Quaternion.Inverse(me.rig.root.rotation)*walk*run,angle,lift,reach,drive,load,twist,me.hurt*4,drift,drama);
+        me.rig.FollowThrough(dt,visualYaw,twist,drive*(Enhanced&&move>=2?1.28f:1f),run);
+        me.rig.Flutter(dt,clock,Clamp01(run+drive*(Enhanced?1.55f:1f)+load*.45f));
         me.rig.Tint(me.hurt>.185f?.5f:0);
         me.shadow.Move(me.p);
     }
@@ -247,7 +269,7 @@ public partial class Court {
             
             if(bag.Active)Emit(Signal.OnSwing,swing);
             if(move>=5){
-                var line=CutStroke((move==6?.22f:.13f)*(Enhanced?1.72f:1),.35f);strokes.Add(line);if(Enhanced)line.Mineral(Dye(29),.93f);
+                var line=CutStroke((move==6?.22f:.13f)*(Enhanced?1.45f:1),.35f,Enhanced&&move==6?2:-1);strokes.Add(line);
                 for(int i=0;i<=60;i++)
                     line.Add(me.p+me.dir*(swing.width*i/60)+Vector3.up*(.75f+.17f*i/60),i/60f);
                 line.sealedEnd=true;
@@ -283,20 +305,25 @@ public partial class Court {
         DamageEvent(swing,e,amount);
         var v=Unit(Unit(delta)+me.dir*.47f);
         if(!kill&&e.type==3&&move<2&&e.wind>0)return;
-        e.reaction=move<3?move:-1;
-        e.push=v*(kill?10:heavy?6.8f:3.5f);
+        e.reaction=move<3?move:Enhanced?3:-1;
+        if(Enhanced&&!kill&&e.master==null)e.squeeze=.085f;
+        e.hitDir=v;
+        if(kill&&heavy)e.heavyKill=true;
+        e.push=v*(kill?(Enhanced&&heavy?(fullPower?15.5f:13.2f):10f):heavy?6.8f:3.5f);
         if(e.flight!=null)e.push=e.flight.d*12.58f;
+        if(kill||e.master==null){
         e.hurt=heavy?.32f:.24f;e.wind=e.travel=e.swipe=0;e.wait=e.hurt+.18f;
         e.CancelTell();e.dir=-v;
+        }else {e.push=Vector3.zero;e.reaction=-1;}
         var at=e.p+Vector3.up*.96f-v*.22f;
-        impacts.Add(Enhanced?Impact.Acquire(at,v,heavy,fullPower,move,Dye(fullPower?2:5),heavy?.81f:0)
+        impacts.Add(Enhanced?Impact.Acquire(at,v,heavy,fullPower,move,Dye(fullPower?2:0),heavy&&fullPower?.38f:0)
             :new Impact(at,v,heavy,fullPower,cutIndex:move));
         if(hit)return;
         hit=true;crit=false;
         weight=fullPower?.16f:heavy?.105f:.055f;
         if(Enhanced){
             float factor=swing.chain.accent?.18f:Clamp((elapsed-lastAccent)/.21f,.4f,1);
-            weight*=factor;freeze=Max(freeze,Min(.036f,cut.stop)*factor);
+            weight*=factor;freeze=Max(freeze,(move switch{0=>.026f,1=>.032f,2=>.054f,3 or 4=>.064f,5=>.080f,_=>.088f})*factor);
             lastAccent=elapsed;swing.chain.accent=true;
         }else freeze=fullPower?Max(.085f,cut.stop):cut.stop;
         var accent=move==0?Rot(me.dir,58):move==1?Rot(me.dir,-42):me.dir;

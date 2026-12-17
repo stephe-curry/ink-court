@@ -4,7 +4,7 @@ using System.IO;
 using static UnityEngine.Mathf;
 using Watch=System.Diagnostics.Stopwatch;
 public partial class Court {
-    string Out(string file)=>Path.Combine(Directory.GetParent(Application.dataPath).Parent.Parent.FullName,stress?"Output/StressS27":"Output",file);
+    string Out(string file)=>Path.Combine(Directory.GetParent(Application.dataPath).Parent.Parent.FullName,stress?"Output/StressS3a":"Output",file);
     int errors;
     void Test(string name,bool ok){
         if(!ok)errors++;
@@ -129,6 +129,75 @@ public partial class Court {
         brush.Dispose();brush=Stroke.Rent(.2f,.3f);
         Test("mineral reset",light&&loaded&&brush.Relief<=.15f);brush.Dispose();
 
+        Test("short sword ring",swordRingFx.length/.96f<=.32f);
+        Aftermath.Clear();
+        var high=cam.ViewportToWorldPoint(new Vector3(.5f,.86f,24));
+        Aftermath.SpawnDragon(high,0);
+        Test("one dragon no birds",Aftermath.ActiveElementCount==1);
+        bool safeDragon=true,safeWall=true;
+        for(int i=1;i<55;i++){
+            Aftermath.Render(i/60f,cam);
+            safeDragon&=Aftermath.Highest(cam)<=.9201f&&Aftermath.LastVertexCount>0;
+        }
+        Test("dragon below brocade",safeDragon);
+        Aftermath.Render(.98f,cam);
+        Test("cloud clears",Aftermath.ActiveElementCount==0&&Aftermath.LastVertexCount==0);
+        bool spawned=Aftermath.SpawnPhoenix(Vector3.zero,Vector3.right,0);
+        Aftermath.Render(0,cam,.21f);
+        int bright=Aftermath.LastVertexCount;
+        Test("phoenix enters",spawned&&bright>0&&Aftermath.ActiveMeshCount==2);
+        Test("phoenix merges",!Aftermath.SpawnPhoenix(high,Vector3.left,.249f)&&Aftermath.ActiveElementCount==1);
+        Aftermath.Render(0,cam,.61f);
+        Test("phoenix tail during stop",bright>Aftermath.LastVertexCount&&Aftermath.LastVertexCount>0);
+        Aftermath.Render(0,cam,.84f);
+        Test("phoenix clears",Aftermath.ActiveElementCount==0&&Aftermath.LastVertexCount==0);
+        Aftermath.SpawnWaveWall(high,Vector3.forward,0);
+        Aftermath.SpawnWaveWall(high,Vector3.right,.05f);
+        Test("wave merges",Aftermath.ActiveElementCount==1);
+        for(int i=1;i<38;i++){
+            Aftermath.Render(i/60f,cam);
+            safeWall&=Aftermath.Highest(cam)<=.9201f&&Aftermath.LastVertexCount>0;
+        }
+        Test("wave below brocade",safeWall);
+        Aftermath.Render(.7f,cam);
+        Test("wave clears",Aftermath.ActiveElementCount==0&&Aftermath.LastVertexCount==0);
+        Aftermath.SpawnVortexAftermath(Vector3.zero,0);
+        Aftermath.Render(.2f,cam);
+        Test("two cloud arcs without hooks",Aftermath.LastVertexCount==92&&Aftermath.ActiveElementCount==1);
+        Aftermath.Render(.5f,cam);
+        Aftermath.SpawnCursiveReeds(Vector3.zero,Vector3.right,0);
+        Test("five cursive flicks",Aftermath.ActiveElementCount==5);
+        Aftermath.Clear();
+        Aftermath.SpawnRendPetals(Vector3.zero,0,5);
+        Test("eight frost leaves",Aftermath.ActiveElementCount==8);
+        Aftermath.Clear();
+        var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;
+        bool zeroCombatText=typeof(Court).GetField("sealInk",flags)==null
+            &&typeof(Court).GetMethod("Impression",flags)==null
+            &&typeof(Court).GetMethod("GoldCaption",flags)==null;
+        Test("zero combat text and seal stamp",zeroCombatText);
+
+        Case(34,3);mob[0].hp=1;Emit(Signal.OnKill,Root(3,me.p,aim),mob[0]);
+        Case(18);bag.coins=40;Harm(mob[0]);
+        Aftermath.Render(elapsed+.06f,cam);
+        int meshObjs=0;
+        foreach(var mf in Object.FindObjectsByType<MeshFilter>())
+            if(mf.gameObject.name.StartsWith("PoeticAftermath"))meshObjs++;
+        bool batchedActive=aftermath!=null&&aftermath.ActiveMeshCount==2&&aftermath.ActiveElementCount>0&&aftermath.LastVertexCount>0&&meshObjs==2;
+        ClearPaint();
+        bool clearedClean=aftermath.ActiveMeshCount==2&&aftermath.ActiveElementCount==0;
+        Test("poetic aftermath batched stroke mesh zero leak",batchedActive&&clearedClean);
+
+        // Verify hitstop micro-jitter offsets enemy during freeze and restores cleanly after freeze.
+        Case(2,2);var target=mob[0];target.basePos=target.rig.root.position=target.p;
+        target.hitDir=Vector3.right;target.litUntil=feedbackTime+.1f;freeze=.05f;
+        ApplyHitstopJitter();
+        float jitDist=(target.rig.root.position-target.basePos).magnitude;
+        bool jitterActive=target.jittered&&jitDist>.005f&&jitDist<=.05f;
+        freeze=0;ApplyHitstopJitter();
+        bool jitterRestored=!target.jittered&&(target.rig.root.position-target.basePos).magnitude<.0001f;
+        Test("hitstop jitter and restore",jitterActive&&jitterRestored);
+
 
         using(var log=new StreamWriter(Out("trace.csv")))
         using(var stats=new StreamWriter(Out("runs.csv"))){
@@ -150,10 +219,18 @@ public partial class Court {
                 Test($"scenario {count} {set}",ok);trace.Write(log);yield return null;
             }
         }
+        ScrollAssertions();
+        yield return Interleaved();
+        // Keep PNG readback, compression and file writes outside the timing run.
         yield return Gallery();
+        Debug.Log($"COMPLETE errors={errors}");Application.Quit(errors==0?0:2);
+    }
+    IEnumerator Interleaved(){
+        campaign=false;path=affix=0;
         System.GC.Collect();
         var timing=new FrameTiming[1];int valid=0;
         int[] overGPU=new int[6],overCPU=new int[6];
+        int over22=0;
         var samples=new (int pass,int set,int i,double us,double gpu,float ms,int count)[816];
         int saved=0;
         {
@@ -168,20 +245,21 @@ public partial class Court {
                     yield return null;
                     if(pass==0)continue;
                     double gpu=FrameTimingManager.GetLatestTimings(1,timing)>0?timing[0].gpuFrameTime:0;
+                    float ms=Time.unscaledDeltaTime*1000;
                     if(gpu>0)valid++;
-                    if(gpu>6.0)overGPU[set]++;
+                    if(gpu>5.0)overGPU[set]++;
                     if(us>1000000.0/60)overCPU[set]++;
-                    samples[saved++]=(pass,set,i,us,gpu,Time.unscaledDeltaTime*1000,derived);
+                    if(ms>22f)over22++;
+                    samples[saved++]=(pass,set,i,us,gpu,ms,derived);
                 }
             }
         }
-        using(var file=new StreamWriter(Out("perf.csv"))){
+        using(var file=new StreamWriter(Out(stress?"perf.csv":"s3a-interleaved.csv"))){
             file.WriteLine("pass,set,frame,us,gpu,interval,derived");
             foreach(var s in samples)file.WriteLine($"{s.pass},{s.set},{s.i},{s.us:F3},{s.gpu:F5},{s.ms:F3},{s.count}");
         }
         Test("timing",saved==samples.Length&&valid>600&&Screen.width==1280&&Screen.height==720);
-        Test("60Hz CPU and GPU p95",overCPU[0]<=20&&overCPU[5]<=20&&overGPU[0]<=20&&overGPU[5]<=20);
-        Debug.Log($"COMPLETE errors={errors}");Application.Quit(errors==0?0:2);
+        Test($"60Hz CPU and GPU p95 over22={over22}",overCPU[0]<=20&&overCPU[5]<=20&&overGPU[0]<=20&&overGPU[5]<=20&&over22==0);
     }
     IEnumerator Gallery(){
         for(int j=0;j<8;j++){

@@ -11,9 +11,14 @@ public partial class Court : MonoBehaviour {
         public Puppet rig;
         public Vector3 p,dir=Vector3.forward;
         public int reaction=-1;
+        public Vector3 normalSize=Vector3.one;
+        public float squeeze,bouncedAt=-1;
+        public Duel master;
         public bool fast; public Vector3 push;
         public Cast flight;public float airborne; public int cuts;public int type; public float maxLife,reveal,chill;
-        public float litUntil,litPower;
+        public Vector3 deathScale; public float litUntil,litPower;
+        public Vector3 hitDir,basePos;
+        public bool heavyKill,jittered;
         public float hp,wait,wind,travel,step,hurt,death,swipe;
         public Brush shadow,tell;
         public void CancelTell(){tell?.Dispose();tell=null;}
@@ -28,11 +33,14 @@ public partial class Court : MonoBehaviour {
                     rig.root.localScale=Vector3.one;
                     rig.root.SetPositionAndRotation(pos,Quaternion.identity);
                     rig.Variant(0);rig.Tint(0);rig.Pose(0,0,0,0,0,0,0);
-                    shadow.Move(pos);return;
+                    basePos=pos;heavyKill=false;jittered=false;
+                    shadow.Ground(pos,0);return;
                 }
             }
             rig=new Puppet(model);
+            if(model=="D2")rig.Variant(-1);
             shadow=new Brush(-1);
+            shadow.AsShadow();
             shadow.Dot(Vector3.zero,.18f,.19f,1.65f);
             for(int k=0;k<14;k++){
                 float u=k/14f;
@@ -40,10 +48,10 @@ public partial class Court : MonoBehaviour {
             }
             
             shadow.Apply();shadow.Move(pos);
-            rig.root.position=p;
+            rig.root.position=basePos=p;
         }
         public void Dispose(){
-            CancelTell();
+            CancelTell();rig.root.localScale=normalSize;shadow.Ground(p,0);
             if(pool!=null&&pool.Count<12){
                 rig.root.gameObject.SetActive(false);shadow.Move(Vector3.down*100);
                 pool.Push((rig,shadow));return;
@@ -76,16 +84,20 @@ public partial class Court : MonoBehaviour {
     void Start(){
         review=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-inkReview")>=0;
         stress=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-relicStress")>=0;
-        showcase=Flag("-showcase");runVerify=Flag("-runVerify")||showcase||Flag("-frames27");plum=Flag("-plumVerify");
+        showcase=Flag("-showcase");runVerify=Flag("-pilotOnly")||Flag("-runVerify")||showcase||Flag("-frames3a");plum=Flag("-plumVerify");
         Application.runInBackground=Auto;Application.targetFrameRate=60;
         if(!review&&!plum){
-            // Let the display pace the game; avoid a second software limiter on 60 Hz panels.
+            // Triple-buffered hardware VSync pacing avoids both software sleep jitter and Metal drawable stalls.
+            QualitySettings.maxQueuedFrames=3;
             double hz=Screen.currentResolution.refreshRateRatio.value;
             int divisor=Clamp(RoundToInt((float)hz/60),1,4);
             if(System.Math.Abs(hz/divisor-60)<1){
                 QualitySettings.vSyncCount=divisor;
                 Application.targetFrameRate=-1;
-            }else QualitySettings.vSyncCount=0;
+            }else{
+                QualitySettings.vSyncCount=0;
+                Application.targetFrameRate=60;
+            }
             if(UnityEngine.Scripting.GarbageCollector.isIncremental)
                 UnityEngine.Scripting.GarbageCollector.incrementalTimeSliceNanoseconds=1000000;
         }
@@ -100,9 +112,9 @@ public partial class Court : MonoBehaviour {
         bg.mainTexture=Resources.Load<Texture2D>("Court");
         plane.GetComponent<Renderer>().sharedMaterial=bg;
         source=cam.gameObject.AddComponent<AudioSource>();
-        for(int i=0;i<7;i++)for(int j=0;j<4;j++)fx[j,i]=Synthesize(j,i);
+        PaperMode(false);InitFoley();
         shakeEnabled=PlayerPrefs.GetInt("Shake",1)!=0;
-        if(!review&&!plum){LoadArt();WarmPaint();}
+        if(!review&&!plum){LoadArt();LoadScroll();WarmPaint();}
         ResetRoom();
         if(!review&&!plum)PrimeCombat();
         if(review)StartCoroutine(Proof());else if(stress)StartCoroutine(Stress());
@@ -175,6 +187,7 @@ public partial class Court : MonoBehaviour {
         charging=false;hold=0;
     }
     bool Threatens(Fighter e){
+        if(e.master!=null)return InsideTell(e);
         var v=me.p-e.p;
         if(!e.fast)return v.magnitude<1.92f&&Vector3.Angle(v,e.dir)<70;
         var end=Bound(e.p+e.dir*4.08f)-e.p;
@@ -217,6 +230,7 @@ public partial class Court : MonoBehaviour {
             if(freeze>0){freeze=Max(0,freeze-dt);break;}
         }
         // Preserve every integration step, submit only the final visible mesh.
+        foreach(var spray in impacts)spray.Commit();
         me.rig.CommitMeshes();
         for(int j=0;j<echoCount;j++)shadows[j].body.CommitMeshes();
         trail?.Redraw();
@@ -225,9 +239,10 @@ public partial class Court : MonoBehaviour {
         clock+=dt;elapsed+=dt;enemyGap-=dt;inv-=dt;buffer-=dt;comboWindow-=dt;
         if(comboWindow<=0)combo=0;
         if(charges<Capacity){regen+=dt;if(regen>=Recharge){charges++;regen=0;}}else regen=0;
-        for(int i=impacts.Count-1;i>=0;i--)if(impacts[i].Tick(dt))impacts.RemoveAt(i);
+        for(int i=impacts.Count-1;i>=0;i--)if(impacts[i].Advance(dt))impacts.RemoveAt(i);
         var origin=me.p;bool moving=dash>0;
         AnimateHero(dt,walk*Tempo);
+        if(OnScroll)Aftermath.Step(0,me.p,elapsed,moving&&dash<=0);
         if(plum)Track(origin,me.p);
         if(campaign)Hazards(dt);
         if(bag.Active||campaign){
@@ -245,12 +260,13 @@ public partial class Court : MonoBehaviour {
     }
     void CameraPose(float dt){
         shake=MoveTowards(shake,0,dt*.85f);
-        focus=Vector3.Lerp(focus,me.p*.16f,1-Exp(-9*dt));
+        focus=Vector3.Lerp(focus,me.p*(campaign?.30f:.16f),1-Exp(-9*dt));
         kick*=Exp(-24*dt);flash*=Exp(-16*dt);
         float size=Max(9.05f/cam.aspect,mob.Count-kills>=4?5.93f:5.43f);
         if(Enhanced){
             framing=Lerp(framing,size,dt*2);
-            cam.orthographicSize=framing*(1-(shakeEnabled?Zoom():0));
+            chargeZoom=Lerp(chargeZoom,charging&&hold>.08f?.05f:0,1-Exp(-dt*(charging?6:40)));
+            cam.orthographicSize=framing*(1-(shakeEnabled?Zoom()+chargeZoom:0));
         }else cam.orthographicSize=Lerp(cam.orthographicSize,size,dt*2)-(shakeEnabled?flash*.17f:0);
         cam.transform.position=focus-cam.transform.forward*24+
             (shakeEnabled?kick+Random.insideUnitSphere*shake:Vector3.zero);
@@ -269,8 +285,23 @@ public partial class Court : MonoBehaviour {
             f.rig.root.rotation*=Quaternion.Euler(f.reaction==1?-12*u:0,sway*u,sway*u);
             if(f.reaction==1)f.rig.root.position+=Vector3.up*(.135f*Sin(PI*u));
         }
+        if(Enhanced){
+            float recoil=Clamp01(f.hurt/.32f);
+            if(f.reaction>=2&&recoil>0){
+                var axis=Vector3.Cross(Vector3.up,f.hitDir);
+                f.rig.root.rotation=Quaternion.AngleAxis((f.reaction==2?22:38)*recoil,axis)*f.rig.root.rotation*
+                    Quaternion.Euler(0,f.reaction==2?66*recoil:0,0);
+            }
+            f.squeeze=Max(0,f.squeeze-dt);
+            float q=Sin(PI*f.squeeze/.085f);
+            f.rig.root.localScale=Vector3.Scale(f.normalSize,new Vector3(1,1+.14f*q,1-.15f*q));
+            if(f.flight!=null)f.rig.root.position+=Vector3.up*(.56f*Sin(PI*Clamp01(f.airborne/.41f)));
+        }
+        f.basePos=f.rig.root.position;
+        f.jittered=false;
         f.rig.Pose(f.step,run,angle,reach,bend,Sin(clock*7+f.step*.27f),f.hurt*4);
-        f.shadow.Move(f.p);
+        if(f.master!=null&&OnScroll)Aftermath.Step(1,f.p,elapsed,f.travel<=0&&run==1);
+        if(campaign)f.shadow.Ground(f.p,f.basePos.y,Veiled(f)?.24f:1);else f.shadow.Move(f.p);
     }
     void Harm(Fighter e){
         if(inv>0||me.hp<=0)return;
@@ -284,21 +315,51 @@ public partial class Court : MonoBehaviour {
     }
     void Enemy(Fighter e,float dt){
         if(e.death>.72f)return;
-        e.p=Bound(e.p+e.push*dt);e.push*=Exp(-(e.flight==null?10:3)*dt);
-        if(e.flight!=null)Crash(e,dt);
+        var contact=e.p+e.push*dt;
+        var momentum=e.push;
+        e.p=Bound(contact);
+        bool thrown=e.flight!=null;
+        e.push*=Exp(-(e.flight==null?10:3)*dt);
+        if(thrown)Crash(e,dt);
+        if(Enhanced&&contact!=e.p&&momentum.sqrMagnitude>30.25f&&elapsed-e.bouncedAt>.12f){
+            e.bouncedAt=elapsed;
+            e.push=.45f*Vector3.Reflect(momentum,(contact-e.p).normalized);
+            freeze=Max(freeze,.02f);
+            if(!thrown){
+                var splat=Mark(.2f);
+                for(int i=0;i<6;i++)splat.Dot(e.p+Rot(Unit(e.push),i*29-70)*(.12f+.07f*i),.062f-i*.006f,.68f);
+                splat.Apply();
+            }
+        }
         if(e.hp<=0){
             e.death+=dt;
-            float fall=SmoothStep(0,1,e.death/.44f);
-            e.rig.root.position=e.p+Vector3.up*(.24f*Sin(fall*PI));
-            e.rig.root.rotation=Quaternion.LookRotation(e.dir)*Quaternion.Euler(-86*fall,14*fall,15*fall);
-            e.rig.Pose(e.step,0,63,.63f,.4f,0,.91f);
-            if(bag.Active||campaign)e.rig.Tint(Lit(e),SmoothStep(0,1,e.death/.42f));else e.rig.Tint(.36f*Clamp01(1-e.death/.07f),SmoothStep(0,1,InverseLerp(.18f,.68f,e.death)));
-            e.shadow.Move(e.p);
-            if(e.death>.68f){e.rig.root.gameObject.SetActive(false);e.shadow.Move(Vector3.down*100);}
+            if(Enhanced){
+                if(e.death<=dt)e.deathScale=e.normalSize;
+                e.rig.root.localScale=e.deathScale*(1-.69f*SmoothStep(0,1,InverseLerp(.08f,.44f,e.death)));
+                float fly=SmoothStep(0,1,e.death/(e.heavyKill?.34f:.38f));
+                float arc=e.heavyKill?(.62f*Sin(fly*PI)+.10f*(1-fly)):(.34f*Sin(fly*PI));
+                e.rig.root.position=e.basePos=e.p+Vector3.up*arc;
+                e.jittered=false;
+                var tumble=e.heavyKill
+                    ?Quaternion.Euler(-142*fly-48*e.death,26*fly,32*fly)
+                    :Quaternion.Euler(-104*fly,18*fly,20*fly);
+                e.rig.root.rotation=Quaternion.LookRotation(e.dir)*tumble;
+                e.rig.Pose(e.step,0,72,.74f,.45f,0,1f);
+                e.rig.Tint(Lit(e),SmoothStep(0,1,InverseLerp(.06f,.44f,e.death)));
+            }else{
+                float fall=SmoothStep(0,1,e.death/.44f);
+                e.rig.root.position=e.basePos=e.p+Vector3.up*(.24f*Sin(fall*PI));
+                e.rig.root.rotation=Quaternion.LookRotation(e.dir)*Quaternion.Euler(-86*fall,14*fall,15*fall);
+                e.rig.Pose(e.step,0,63,.63f,.4f,0,.91f);
+                if(bag.Active||campaign)e.rig.Tint(Lit(e),SmoothStep(0,1,e.death/.42f));else e.rig.Tint(.36f*Clamp01(1-e.death/.07f),SmoothStep(0,1,InverseLerp(.18f,.68f,e.death)));
+            }
+            if(campaign)e.shadow.Ground(e.p,e.basePos.y);else e.shadow.Move(e.p);
+            if(e.death>.68f){e.rig.root.localScale=e.normalSize;e.rig.root.gameObject.SetActive(false);e.shadow.Move(Vector3.down*100);}
             return;
         }
         dt*=Wind*(e.chill>elapsed?.52f:1);
         e.rig.Tint(Enhanced?Lit(e):.26f*Clamp01((e.hurt-.185f)/.055f),Veiled(e)?.76f:0);
+        if(e.master!=null){DuelTick(e,dt);return;}
         var lure=Lure(e);var v=(lure?.p??me.p)-e.p;float distance=v.magnitude,run=0,bend=0;
         e.wait-=dt;e.swipe=Max(0,e.swipe-dt);
         if(e.hurt>0){bend=.4f;}
@@ -311,7 +372,7 @@ public partial class Court : MonoBehaviour {
             bend=.35f+.65f*tension;
             e.tell?.Tension(tension,e.wind<=.15f);
             if(e.wind<=0){
-                e.CancelTell();e.swipe=.26f;e.wait=affix==2?1.344f:1.4f;
+                e.CancelTell();e.swipe=.26f;e.wait=Lerp(affix==2?1.344f:1.4f,.95f,Aggression);
                 if(lure!=null&&distance<2){lure.age=2;}else if(e.fast)e.travel=.24f;
                 else if(Threatens(e))Harm(e);
                 Mark(.22f).Arc(e.p+Vector3.up*.5f,e.dir,1.43f,-65,65,.14f);
@@ -319,14 +380,14 @@ public partial class Court : MonoBehaviour {
         }else{
             e.dir=Unit(v);
             if(distance<(e.fast?3.9f:1.58f)&&enemyGap<=0&&e.wait<=0){
-                e.wind=e.fast?.63f:.56f;enemyGap=.48f;
+                e.wind=(e.fast?.63f:.56f)*(1-.23f*Aggression);enemyGap=Lerp(.48f,.28f,Aggression);
                 e.tell=new Brush(-1);
                 if(Enhanced)e.tell.Foreground();
                 e.tell.Warn(e.p,e.dir,e.fast);
             }else{
                 var d=e.fast&&e.wait>.54f?Rot(e.dir,124):distance>1.14f?e.dir:Rot(e.dir,93);
                 foreach(var o in mob)if(o!=e&&o.hp>0&&(o.p-e.p).magnitude<1.13f)d+=Unit(e.p-o.p)*1.1f;
-                e.p=Bound(e.p+d.normalized*dt*(e.fast?2.28f:1.55f)*Footing(e));run=1;
+                e.p=Bound(e.p+d.normalized*dt*(e.fast?2.28f:1.55f)*Footing(e)*(1+.25f*Aggression));run=1;
             }
         }
         Draw(e,dt,run,e.wind>0?Lerp(32,-102,bend):e.swipe>0?SmoothStep(76,32,1-e.swipe/.26f):32,e.wind>0?.7f:e.swipe>0?1:.13f,bend);

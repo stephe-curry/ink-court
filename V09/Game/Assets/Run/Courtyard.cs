@@ -4,12 +4,12 @@ using static UnityEngine.Mathf;
 public partial class Court {
     readonly List<(Fighter owner,Vector3 p,float due)> fires=new();
 
-    readonly List<(Vector3 p,float t)> bolts=new();
+    readonly List<(Vector3 p,float t)> phoenixHits=new();
     readonly HashSet<long> rammed=new();
     float nextSpatter,sweepZ,sweepStart;
     int explosions;
     void ClearRoomArt(){
-        fires.Clear();bolts.Clear();rammed.Clear();sweepStart=4.5f;nextSpatter=0;explosions=0;
+        fires.Clear();phoenixHits.Clear();rammed.Clear();sweepStart=4.5f;nextSpatter=0;explosions=0;
     }
     bool Veiled(Fighter e)=>e.wind<=0&&e.travel<=0&&e.hurt<=0&&e.reveal<=elapsed&&e.type==2;
     bool Crosses(Cast a,Vector3 p,float radius){
@@ -19,7 +19,7 @@ public partial class Court {
             Shape.Slash=>v.magnitude<=a.width+radius&&(a.spin||a.k==2||x>=-radius),
             Shape.Line=>x>=-radius&&x<a.width+radius&&across<.74f+radius,
             Shape.Blade or Shape.Return=>x>=-radius&&x<Min(a.range,a.age*24)+radius&&across<a.width+radius,
-            Shape.Thunder or Shape.Sweep or Shape.Field=>v.magnitude<=a.width+radius,
+            Shape.Phoenix or Shape.Sweep or Shape.Field=>v.magnitude<=a.width+radius,
             Shape.Seek=>v.magnitude<radius,
             _=>false};
     }
@@ -53,30 +53,8 @@ public partial class Court {
         if(x*SweepDir>11)sweepStart+=4.5f;
     }
     int SweepDir=>1-2*((int)(sweepStart/4.5f-1)%2);
-    void Thunder(Vector3 point,float age,bool secondary=false){
-        float t=Clamp01(age/.22f);
-        for(int k=0;k<(secondary?2:4);k++){
-            float breadth=k==0?1.38f:k==1?.83f:k==2?.27f:.09f;
-            var s=Ink(secondary?.52f*breadth:breadth,k==0?1:k==1?29:-1,1,1-t*t,2994+k,true);
-            for(int j=0;j<=68;j++){
-                float u=j/68f;
-                float x=(1-u)*(-1.6f+.15f*k)+.26f*Sin(PI*u)+.084f*Sin(u*17)+.04f*Sin(u*61);
-                s.Add(point+P(x,0)+Vector3.up*(10-11*u),u);
-            }
-            s.Redraw();
-        }
-        for(int j=0;j<(secondary?3:9);j++){
-            var p=point+Vector3.up*(.7f+.53f*j);
-            Wisp(p,p+P((j%2==0?1:-1)*(1.2f+t),.43f*Sin(j*6.7f)),.14f,j%3==0?29:1,1-t,.22f);
-        }
-    }
     void Decorate(){
         var right=Vector3.right;
-        float t=elapsed-goldTime;
-        if(t<.7f)for(int i=0;i<9;i++){
-            var v=Rot(right,i*137);var p=goldPos+v*(.35f+t*2)+Vector3.up*(.7f+Sin(i)*.38f+3*t-5*t*t);
-            Wisp(p,p+v*.36f,.073f,18,1-t/.7f,.02f);
-        }
         foreach(var f in fires){
             float u=Clamp01(1-(f.due-elapsed)/.45f);
             Halo(f.p,2.2f+.23f*(1-u),2,.13f+.09f*u,.72f+.28f*u,125*u,3009);
@@ -101,20 +79,11 @@ public partial class Court {
                 Wisp(p+dir*.68f,p-dir*11,.21f,2,.71f,.18f);
             }
         }
-        int lightning=0;
-        for(int i=bolts.Count-1;i>=0;i--){
-            var b=bolts[i];float age=elapsed-b.t;
-            if(age>.22f){bolts.RemoveAt(i);continue;}
-            if(lightning<5)Thunder(b.p,age,lightning++>0);
-        }
+        for(int i=phoenixHits.Count-1;i>=0;i--)
+            if(elapsed-phoenixHits[i].t>.65f)phoenixHits.RemoveAt(i);
         for(int i=0;i<Min(wards,10);i++){
             var p=me.p+Rot(right,elapsed*130+i*360f/wards)*1.1f+Vector3.up*.83f;
             Halo(p,.23f,28,.066f,.78f,clock*136);
         }
-    }
-    void GoldCaption(float scale){
-        if(elapsed-goldTime>=.7f)return;
-        var p=cam.WorldToScreenPoint(goldPos+Vector3.up*2);
-        TextAt(p.x/scale-90,720-p.y/scale-36-(elapsed-goldTime)*40,180,"破 财 消 灾",21,new Color(.7f,.41f,.06f));
     }
 }

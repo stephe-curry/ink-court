@@ -55,7 +55,7 @@ public partial class Court {
         int n=Min(2,bag.Total);
         for(int i=0;i<n;i++)bag.Lose(rolls.Next(bag.Total));
         for(int i=0;i<2;i++)Take(DrawItem(true));
-        Recount();Accent(33,me.p,me.dir);
+        wards=Min(wards,bag[28]>0?bag[28]+1:0);Recount();Accent(33,me.p,me.dir);
     }
     void Extras(Notice n){
         var a=n.a;var e=n.e;
@@ -91,8 +91,12 @@ public partial class Court {
             break;
         case Signal.OnHit:
             if(bag[28]>0&&++wardHits>=10){wardHits=0;wards=Min(1+bag[28],wards+1);}
-            if(bag[29]>0&&a.k>=3)Spawn(a,29,e,Burst(e.p,2.2f,3.6f*bag[29],Shape.Thunder));
-            if(bag[35]>0&&a.shape is Shape.Sweep or Shape.Slash or Shape.Field or Shape.Butterfly or Shape.Thunder){
+            if(bag[29]>0&&a.k>=3){
+                var firebird=Burst(e.p,2.2f,3.6f*bag[29],Shape.Phoenix);
+                firebird.d=a.d.sqrMagnitude>.0001f?a.d:me.dir;
+                Spawn(a,29,e,firebird);
+            }
+            if(bag[35]>0&&a.shape is Shape.Sweep or Shape.Slash or Shape.Field or Shape.Butterfly or Shape.Phoenix){
                 var wave=Burst(e.p,2.2f,n.value*(.45f+.2f*(bag[35]-1)));
                 wave.exclude=e.uid;wave.fixedPower=true;Spawn(a,35,e,wave);
             }

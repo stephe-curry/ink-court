@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 public partial class Court {
-    static readonly string[] motto="空白 开门 三生 无终 藏锋 风卷 破竹 踏雪 掠影 拆招 二鸟 生有 单行 还魂 逍遥 添足 余韵 醉草 消灾 散尽 排山 飞鸿 为牢 蝶劫 孤注 折返 移花 牵羊 化盾 惊雷 五色 生莲 借风 替死 点睛 涟漪 穷寇 暗度 还珠 牵丝 分身 凝墨 泼墨".Split(' ');
+    static readonly string[] motto="空白 开门 三生 无终 藏锋 风卷 破竹 踏雪 掠影 拆招 二鸟 生有 单行 还魂 逍遥 添足 余韵 醉草 消灾 散尽 排山 飞鸿 为牢 蝶劫 孤注 折返 移花 牵羊 化盾 朱雀 五色 生莲 借风 替死 点睛 涟漪 穷寇 暗度 还珠 牵丝 分身 凝墨 泼墨".Split(' ');
     readonly RenderTexture[] impressions=new RenderTexture[43];
     readonly Dictionary<string,RenderTexture> prints=new();
     Font stampFont;

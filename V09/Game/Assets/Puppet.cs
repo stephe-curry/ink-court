@@ -13,7 +13,16 @@ public class Puppet {
     Vector3 shoulder,forearmOffset,gripOffset;
     float edgeLength;
     float lastLight=-1,lastFade=-1;
-    public void Variant(int kind){tint.SetFloat("_Kind",kind);lastFade=-1;}
+    public void Master(){
+        joints["Head"].localScale=new Vector3(1.18f,1,1.18f);
+        edge.localScale=new Vector3(2.35f,1.52f,2);
+        Variant(4);
+    }
+    public void CommitSash(){left.Commit();right.Commit();}
+    public void Variant(int kind){
+        tint.SetFloat("_Kind",kind);lastFade=-1;
+        foreach(var skin in skins)skin.SetPropertyBlock(tint);
+    }
     public void Tint(float light,float fade=0){
         if(light==lastLight&&fade==lastFade)return;
         lastLight=light;lastFade=fade;
@@ -124,19 +133,23 @@ public class Puppet {
         robe.rotation=Q(0,clothYaw)*Q(11+flare*51+run*10,0,Clamp(-spin*.19f,-25,25));
         hair.rotation=Q(0,hairYaw)*Q(23+flare*43+run*8,0,Clamp(-spin*.17f,-23,23));
     }
-    public void Hero(float time,float stride,Vector3 localWalk,float angle,float lift,float reach,float lunge,float load,float turn,float recoil,float drift){
+    public void Hero(float time,float stride,Vector3 localWalk,float angle,float lift,float reach,float lunge,float load,float turn,float recoil,float drift,float drama=0){
         float run=localWalk.magnitude,cycle=Sin(stride);
-        float depth=Torso(time,cycle,run,reach,lunge,load,turn,recoil,out var center,out var rotation);
+        float depth=Torso(time,cycle,run,reach,lunge,load,turn,recoil,out var center,out var rotation,drama);
         joints["Waist"].SetLocalPositionAndRotation(center,rotation);
-        joints["Head"].rotation=root.rotation*Q(6+3*run-5*lunge,20*Sin(turn*Deg2Rad),-5*reach);
-        float stance=.145f+.097f*depth;
+        // Enhanced martial pose dips the bamboo hat forward during heavy load and strike whip.
+        // Combat holds lunge and load together through the heavy recovery plateau.
+        float hatPitch=6+3*run-5*lunge+drama*(15*lunge+13*load);
+        joints["Head"].rotation=root.rotation*Q(hatPitch,20*Sin(turn*Deg2Rad),-5*reach-4*drama*lunge);
+        float stance=.145f+.097f*depth+.035f*drama*load;
         Vector3 gait=localWalk*(cycle*.33f);
         Foot("R",1,new Vector3(stance,.074f+.137f*Max(0,Cos(stride))*run,.13f+.51f*lunge-.08f*load)+gait,0);
         Foot("L",-1,new Vector3(-stance,.075f+.137f*Max(0,-Cos(stride))*run,-.16f-.388f*lunge-.12f*load)-gait,-32*depth);
-        float flow=run*.67f+depth;
+        float flow=run*.67f+depth+drama*(.35f*lunge);
         float wave=Sin(time*6.1f);
-        joints["SashL"].rotation=root.rotation*Q(15+34*flow+7*wave,11*wave+drift*.67f,8);
-        joints["SashR"].rotation=root.rotation*Q(10+30*flow+10*Cos(time*6),12+drift*.76f,-8);
+        float whipSash=drift*(1+.48f*drama);
+        joints["SashL"].rotation=root.rotation*Q(15+34*flow+7*wave,11*wave+whipSash*.67f,8+14*drama*lunge);
+        joints["SashR"].rotation=root.rotation*Q(10+30*flow+10*Cos(time*6),12+whipSash*.76f,-8-14*drama*lunge);
         float rhythm=cycle*run;
         var balance=Q(0,turn-28*Sin(turn*Deg2Rad))*new Vector3(
             -.44f-.48f*reach,-.94f+.78f*reach,-.14f-.74f*reach+.32f*rhythm+.27f*load);
@@ -162,10 +175,10 @@ public class Puppet {
             +grip.wrist*(Vector3.up*edgeLength);
     }
     static float Torso(float time,float cycle,float run,float reach,float lunge,float load,float turn,float recoil,
-                       out Vector3 center,out Quaternion rotation){
-        float depth=Clamp01(lunge+.48f*load);
-        float lean=9*run+32*lunge+13*load-32*recoil;
-        center=new Vector3(-.078f*lunge+.079f*Sin(turn*Deg2Rad)*reach,.907f-.28f*depth-.044f*run*Abs(cycle)+.008f*Sin(time*3),.125f*lunge-.07f*load);
+                       out Vector3 center,out Quaternion rotation,float drama=0){
+        float depth=Clamp01(lunge+.48f*load+.22f*drama*load);
+        float lean=9*run+32*lunge+13*load+drama*(14*load+6*lunge)-32*recoil;
+        center=new Vector3(-.078f*lunge+.079f*Sin(turn*Deg2Rad)*reach,.907f-.28f*depth-.08f*drama*load-.044f*run*Abs(cycle)+.008f*Sin(time*3),.125f*lunge-.07f*load);
         rotation=Q(lean,0,2*cycle*run-8*Sin(turn*Deg2Rad)*reach)*Q(0,turn);
         return depth;
     }

@@ -43,6 +43,7 @@ public partial class Court {
     }
     void DamageEvent(Cast a,Fighter e,float x){
         e.reveal=elapsed+1.2f;
+        if(e.master!=null)CheckArmour(e);
         if(Enhanced)ContactFX(a,e);
         if(plum&&e.hp<=0)flowers.Add((e.p,IsCrit(a)));
         a.hits.Add(e.uid);a.burst+=x;
@@ -97,7 +98,7 @@ public partial class Court {
                 Spawn(a,23,e,new Cast{shape=Shape.Butterfly,p=e.p,d=a.d,width=1.4f,power=1.65f},0,1+bag[23]);
             if(bag[13]>0){
                 var echo=a.Copy();echo.echo=false;echo.autoSwing=false;echo.p=e.p;echo.power*=.75f+.35f*(bag[13]-1);
-                if(echo.shape==Shape.Thunder||echo.shape==Shape.Field||echo.shape==Shape.Butterfly)echo.shape=Shape.Sweep;
+                if(echo.shape==Shape.Phoenix||echo.shape==Shape.Field||echo.shape==Shape.Butterfly)echo.shape=Shape.Sweep;
                 if(echo.shape==Shape.Seek){echo.shape=Shape.Blade;echo.width=.42f;}
                 if(echo.shape is Shape.Relay or Shape.Rend or Shape.Collision or Shape.Soak){echo.shape=Shape.Sweep;echo.width=1.6f;}
                 if(echo.shape==Shape.Contact||echo.shape==Shape.Parry){echo.shape=Shape.Slash;echo.width=2.2f;echo.target=null;echo.critical=false;}
@@ -123,6 +124,7 @@ public partial class Court {
             if(n.value==0&&bag[18]>0&&!a.paid&&bag.coins>=cost){
                 bag.coins-=cost;a.paid=true;Emit(Signal.OnSpendCoin,a,e,cost);
                 goldTime=elapsed;goldPos=me.p;Accent(18,me.p,e.dir);
+                if(Enhanced){Aftermath.SpawnGoldWard(me.p,elapsed);PlayCoinChime();}
             }
             break;
         case Signal.OnSpendCoin: bag.coinsSpent+=(int)n.value;spends++;trace.Log(a,e,0,"spend");break;
@@ -135,6 +137,7 @@ public partial class Court {
             var d=Unit(e.p-me.p);
             if(bag[32]>0)whirl=true;
             e.wind=0;e.CancelTell();e.hurt=.24f;buffer=0;
+            if(Enhanced)PlaySwordRing(.78f);
             Spawn(Root(-1,me.p,d),9,e,new Cast{shape=Shape.Parry,p=me.p,d=d,target=e,critical=true,power=1f+bag[9]});
             return true;
         }
@@ -158,9 +161,13 @@ public partial class Court {
         if(e==null||a.exclude==e.uid||e.hp<=0||a.hits.Contains(e.uid))return;
         Prepare(a,e);float x=HitPower(a,e);e.hp-=x;
         if(e.hp<=0)Award(e);
-        e.wind=e.travel=e.swipe=0;e.CancelTell();
-        e.hurt=Max(e.hurt,.16f);e.wait=Max(e.wait,.27f);
-        if(e.hp<=0)e.push=a.d*4;
+        if(e.master==null||e.hp<=0){e.wind=e.travel=e.swipe=0;e.CancelTell();
+        e.hurt=Max(e.hurt,.16f);e.wait=Max(e.wait,.27f);}
+        e.hitDir=a.d;
+        if(e.hp<=0){
+            if(IsCrit(a)||a.k>=2||a.shape==Shape.Rend)e.heavyKill=true;
+            e.push=a.d*(Enhanced&&e.heavyKill?12.5f:4f);
+        }
         Splash(a,e.p);
         if(!a.chain.accent){
             a.chain.accent=true;freeze=Max(freeze,.012f);shake=Max(shake,.024f);Play(e.hp<=0?2:1,1);
@@ -180,8 +187,9 @@ public partial class Court {
             if(lotus?Near(a.p)==null||(Near(a.p).p-a.p).magnitude>.9f:a.age<1.5f)return true;
             a.shape=Shape.Sweep;
         }
-        if(a.shape==Shape.Thunder){
-            Peak(true);bolts.Add((a.p,elapsed));Conduct(a);Splash(a,a.p);
+        if(a.shape==Shape.Phoenix){
+            Peak(true);phoenixHits.Add((a.p,elapsed));Conduct(a);Splash(a,a.p);
+            if(Enhanced&&Aftermath.SpawnPhoenix(a.p,a.d,feedbackTime))PlayPhoenix();
             for(int i=0;i<pending.Count;i++){
                 var f=pending[i];
                 if(f.shape==Shape.Field&&(f.p-a.p).magnitude<=2.2f)f.next=Min(f.next,f.age);
@@ -216,7 +224,7 @@ public partial class Court {
         float front=Min(a.range,a.age*24);
         if(blade)Flight(a,a.p+a.d*front,Min(front,2.8f));
         else if(line)Flight(a,a.p+a.d*a.width,a.width);
-        else if(a.shape!=Shape.Thunder)ArcFx(a,a.width);
+        else if(a.shape!=Shape.Phoenix)ArcFx(a,a.width);
         foreach(var e in Targets(a.p,a.d,line||blade)){
             if(e.hp<=0)continue;
             var delta=e.p-a.p;float along=Vector3.Dot(delta,a.d);

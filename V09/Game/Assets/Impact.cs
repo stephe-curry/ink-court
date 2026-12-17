@@ -1,16 +1,18 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using static UnityEngine.Mathf;
 
 // One transient mesh per burst, including its landing stains.
 public sealed class Impact {
-    struct Drop { public Vector3 v,origin; public float r,land; public Color c; }
+    const MeshUpdateFlags FastMesh = MeshUpdateFlags.DontRecalculateBounds | MeshUpdateFlags.DontValidateIndices;
+    struct Drop { public Vector3 v,origin,heading,unit; public float r,land; public Color c; }
     readonly Drop[] drops;
     readonly Mesh mesh=new Mesh();
     readonly GameObject root=new GameObject("Ink | spray");
     readonly Vector3[] verts;
     readonly Color[] colors;
     Vector3 point,forward;
-    readonly bool heavy;
+    readonly bool heavy,lean;
     float life;
     readonly Mesh bloom;
     readonly Vector3[] stain;
@@ -19,18 +21,19 @@ public sealed class Impact {
     const int count=52;
     // A wet, irregular pressure mark underneath the heavier impacts.
     void Bleed(){
-        float t=Clamp01((age-.055f)/(density>0?1.145f:.78f));
-        float opacity=.46f*SmoothStep(0,1,t*4)*(1-t);
+        float t=Clamp01((age-.055f)/(lean?.62f:density>0?1.145f:.78f));
+        float opacity=(lean?.20f:.46f)*SmoothStep(0,1,t*4)*(1-t);
+        float scale=.47f+Sqrt(t)*.65f;
+        var pigment=Color.Lerp(new Color(.018f,.011f,.016f),dye,density);
         for(int j=0;j<count;j++){
             for(int band=0;band<3;band++){
                 int n=3*j+band;
                 float radius=band==0?0:band==1?.47f:1;
-                stain[n]=contour[j]*(radius*(.47f+Sqrt(t)*.65f));
-                ink[n]=new Color(.018f,.011f,.016f,opacity*(band==0?1:band==1?.48f:0));
-                if(density>0)ink[n]=Color.Lerp(ink[n],new Color(dye.r,dye.g,dye.b,ink[n].a),density);
+                stain[n]=contour[j]*(radius*scale);
+                ink[n]=pigment;ink[n].a=opacity*(band==0?1:band==1?.48f:0);
             }
         }
-        bloom.vertices=stain;bloom.colors=ink;bloom.RecalculateBounds();
+        bloom.SetVertices(stain,0,stain.Length,FastMesh);bloom.SetColors(ink,0,ink.Length,FastMesh);
     }
     float age;
     static Material shared,mineralMat;
@@ -40,7 +43,7 @@ public sealed class Impact {
     bool reusable;
     public static Impact Acquire(Vector3 at,Vector3 dir,bool heavy,bool red,int cutIndex=-1,Color dye=default,float density=0){
         var free=heavy?large:small;
-        if(free.Count==0)return new Impact(at,dir,heavy,red,false,cutIndex,dye,density){reusable=true};
+        if(free.Count==0)return new Impact(at,dir,heavy,red,false,cutIndex,dye,density,true){reusable=true};
         var fx=free.Pop();
         fx.Reset(at,dir,red,cutIndex,dye,density);
         fx.root.SetActive(true);return fx;
@@ -55,9 +58,9 @@ public sealed class Impact {
         while(small.Count>0)small.Pop().Release();
     }
     static float R(float a,float b)=>Random.Range(a,b);
-    public Impact(Vector3 at, Vector3 dir,bool heavy,bool red,bool ground=false,int cutIndex=-1,Color dye=default,float density=0){
-        this.heavy=heavy;
-        drops=new Drop[heavy?58:29];
+    public Impact(Vector3 at, Vector3 dir,bool heavy,bool red,bool ground=false,int cutIndex=-1,Color dye=default,float density=0,bool lean=false){
+        this.lean=lean;this.heavy=heavy;
+        drops=new Drop[lean?(heavy?38:20):heavy?58:29];
         if(!shared)shared=new Material(Resources.Load<Shader>("Ink")){renderQueue=3005};
         if(!mineralMat){mineralMat=new Material(shared){renderQueue=2995};mineralMat.SetFloat("_Mask",32);}
         if(heavy){
@@ -77,6 +80,7 @@ public sealed class Impact {
                 }
             }
             bloom.vertices=stain;bloom.triangles=idx;
+            bloom.bounds=new Bounds(Vector3.zero,new Vector3(48,32,48));
         }
         mesh.MarkDynamic();
         root.AddComponent<MeshFilter>().sharedMesh=mesh;
@@ -90,12 +94,13 @@ public sealed class Impact {
             }
         }
         mesh.vertices=verts;mesh.triangles=indices;
+        mesh.bounds=new Bounds(Vector3.zero,new Vector3(48,32,48));
         Reset(at,dir,red,cutIndex,dye,density,ground);
     }
     void Reset(Vector3 at,Vector3 dir,bool red,int cutIndex,Color dye,float density,bool ground=false){
         point=at;forward=dir;age=0;
-        this.dye=dye;this.density=density;life=density>0?1.2f:heavy?2.35f:1.12f;
-        spray.sharedMaterial=density>0?mineralMat:shared;
+        this.dye=dye;this.density=density;life=lean?(density>0?.76f:heavy?.85f:.58f):density>0?1.2f:heavy?2.35f:1.12f;
+        spray.sharedMaterial=lean||density>0?mineralMat:shared;
         if(heavy){
             blotRenderer.sharedMaterial=spray.sharedMaterial;
             blotRenderer.transform.position=new Vector3(at.x,.015f,at.z)+dir*.46f;
@@ -117,7 +122,8 @@ public sealed class Impact {
             if(cutIndex==0)v.y*=.36f;
             if(heavy&&density>0&&i%3!=0)v*=1.56f;
             float land=(v.y+Sqrt(v.y*v.y+44*p.y))/22;
-            drops[i]=new Drop{v=v,origin=p,land=land,r=(density>0&&heavy&&i%3==1?2.22f:1)*R(.015f,.057f)*(i%7==0?1.39f:.73f),
+            var heading=Vector3.ProjectOnPlane(v,Vector3.up);
+            drops[i]=new Drop{heading=heading,unit=heading.normalized,v=v,origin=p,land=land,r=(density>0&&heavy&&i%3==1?(lean?1.30f:2.22f):1)*R(.015f,.057f)*(i%7==0?1.39f:.73f),
                 c=red&&i%6==0?new Color(.47f,.018f,.006f):new Color(.012f,.008f,.013f)};
         }
         if(ground)age=.14f;
@@ -139,15 +145,25 @@ public sealed class Impact {
     }
     public bool Tick(float dt){
         age+=dt;
-        if(bloom&&(density>0||age<.89f))Bleed();
         if(age>life){Dispose();return true;}
+        Commit();
+        return false;
+    }
+    // Integrate at combat frequency but only submit the last visible spray.
+    public bool Advance(float dt){
+        age+=dt;
+        if(age<=life)return false;
+        Dispose();return true;
+    }
+    public void Commit(){
+        if(bloom&&(density>0||age<.89f))Bleed();
         for(int i=0;i<drops.Length;i++){
             var d=drops[i];float t=Min(age,d.land);
             Vector3 p=d.origin+d.v*t-Vector3.up*(11*t*t);
-            var col=density>0&&i%4!=0?Color.Lerp(d.c,dye,density):d.c;col.a=age>=d.land?.42f*(1-age/life):.94f;
-            var heading=Vector3.ProjectOnPlane(d.v,Vector3.up);
+            var col=density>0&&i%4!=0?Color.Lerp(d.c,dye,density):d.c;col.a=age>=d.land?(lean?.24f:.42f)*(1-age/life):.94f;
+            var heading=d.heading;
             float wet=SmoothStep(0,1,InverseLerp(d.land,d.land+.12f,age));
-            Speck(i,p,heading.normalized*d.r*(1.58f+.35f*wet)+heading*(density>0&&heavy?.079f:.047f)*Clamp01(1-age/.14f),d.r*(1+.42f*wet),col);
+            Speck(i,p,d.unit*d.r*(1.58f+.35f*wet)+heading*(density>0&&heavy?.079f:.047f)*Clamp01(1-age/.14f),d.r*(1+.42f*wet),col);
         }
         float f=Clamp01(1-age/.066f);
         for(int j=0;j<9;j++){
@@ -156,7 +172,7 @@ public sealed class Impact {
             Color c=j<3?new Color(1,.88f,.58f,f):new Color(.014f,.009f,.006f,f);
             Speck(drops.Length+j,point+v*(.11f+len*(1-f)),v*len*f*(heavy&&density>0?2.1f:1),.019f*f,c);
         }
-        mesh.vertices=verts;mesh.colors=colors;mesh.RecalculateBounds();return false;
+        mesh.SetVertices(verts,0,verts.Length,FastMesh);mesh.SetColors(colors,0,colors.Length,FastMesh);
     }
     public void Dispose(){
         var free=heavy?large:small;

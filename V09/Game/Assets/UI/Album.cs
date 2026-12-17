@@ -3,7 +3,10 @@ using static UnityEngine.Mathf;
 using System.Collections.Generic;
 public partial class Court {
     static readonly Color inkUI=new(.145f,.136f,.111f),sealUI=new(.63f,.16f,.096f),rust=new(.39f,.09f,.067f),rice=new(.99f,.958f,.88f),brass=new(.7f,.49f,.21f),mist=new(.36f,.41f,.37f);
-    static readonly string[] numerals={"〇","一","二","三","四","五","六","七","八"};
+    static readonly Color tierCommon=new(.35f,.36f,.34f),tierFine=new(.18f,.39f,.51f),tierRare=new(.63f,.43f,.16f),tierPeerless=new(.74f,.13f,.08f),goldRim=new(.92f,.75f,.35f);
+    static readonly string[] numerals={"〇","一","二","三","四","五","六","七","八","九"};
+    static string Number(int n)=>n>=0&&n<numerals.Length?numerals[n]:n.ToString();
+    string Volume=>(loop>0?"续"+Number(loop)+" · ":"")+"第"+Number(room)+"卷";
     Texture2D torn;
     void Sheet(float x,float y,float w,float h,Color c){
         if(!torn){
@@ -25,6 +28,26 @@ public partial class Court {
     }
     void Seal(float x,float y,string s){
         Sheet(x-17,y-30,34,60,sealUI);Vertical(x,y-11,s,17,rice);
+    }
+    void TierSeal(float x,float y,string s){
+        Color bg=s switch{
+            "凡品"=>tierCommon,
+            "珍品"=>tierFine,
+            "奇物"=>tierRare,
+            "绝世"=>tierPeerless,
+            "青锋"=>tierFine,
+            "拔刀"=>tierPeerless,
+            "身法"=>tierRare,
+            _=>sealUI
+        };
+        Sheet(x-17,y-30,34,60,bg);
+        if(s=="绝世"){
+            Rule(x-17,y-30,34,1.5f,goldRim);
+            Rule(x-17,y+28.5f,34,1.5f,goldRim);
+            Rule(x-17,y-30,1.5f,60,goldRim);
+            Rule(x+15.5f,y-30,1.5f,60,goldRim);
+        }
+        Vertical(x,y-11,s,17,rice);
     }
     bool Hover(float x,float y,float w,float h)=>new Rect(x,y,w,h).Contains(Event.current.mousePosition);
     bool Click(float x,float y,float w,float h){
@@ -78,6 +101,7 @@ public partial class Court {
     }
     void RunUI(float w){
         float m=w/2,t=SmoothStep(0,1,(Time.unscaledTime-pageTime)/.29f);
+        if(page==Page.Travel){TravelUI(m);return;}
         bool fight=page==Page.Fight;
         if(fight||page==Page.Route){
             int hp=bag.maxHp;
@@ -87,22 +111,15 @@ public partial class Court {
             Word(151+hp*25,55,"铜  "+bag.coins,16,inkUI,90);
             if(eyeUntil>elapsed)Word(250+hp*25,55,"点 睛",17,rust,80);else if(stored)Word(250+hp*25,55,"藏 锋",16,brass,80);
             if(fight){
-                Sheet(w-282,31,260,48,rice);Word(w-152,55,$"第{numerals[room]}卷  ·  {weather[affix]}   {wave}/{waves}",17,inkUI,255);
-                float age=Time.unscaledTime-notice;
-                if(age<2.2f){
-                    float x=w-282+290*(1-SmoothStep(0,1,Min(age,2.2f-age)/.21f));
-                    Sheet(x,92,261,98,rice);Seal(x+30,140,seal);
-                    Word(x+150,124,title,18,rust,216);Word(x+150,157,detail,15,inkUI,222);
-                }
-                if(room==1&&elapsed<7)Word(m,672,"WASD 移动    左键连斩    右键蓄力    空格瞬身    Tab 博古谱",16,mist,680);
-                if(charging||crit)Word(m,619,crit?"破 绽":hold>=.95f&&hold<=1.15f?"拔 刀":"蓄 势",23,rust);
-                GoldCaption(Screen.height/720f);return;
+                Sheet(w-336,31,314,48,rice);Word(w-179,55,$"{Volume}  ·  {weather[affix]}   {wave}/{waves}",17,inkUI,312);
+                if(room==8&&mob.Count>0)BossBar(m,mob[0]);
+                return;
             }
             float left=w-384*t;
             Fold(left);
             Print(paintings["emblem_plum"],left+306,600,180,179,.23f);
             Word(left+201,92,"手 卷 岔 路",28,inkUI);
-            Word(left+201,135,"将入第"+numerals[room+1]+"卷",16,mist);
+            Word(left+201,135,"将入第"+Number(room+1)+"卷",16,mist);
             for(int i=0;i<3;i++){
                 float y=230+i*140;
                 if(Hover(left+35,y-55,328,110))Sheet(left+35,y-55,328,110,new Color(.9f,.84f,.71f));
@@ -119,9 +136,9 @@ public partial class Court {
             Roller(39);
             Word(m,75,"入 画 录",45,inkUI);
             Word(m,126,"开卷除祟  ·  择一本命剑意",19,rust);
-            Word(m,654,"按  1  /  2  /  3  或点选剑笺    ·    随卷赠奇物一件",17,mist,710);
+            Word(m,654,"点选剑笺，随卷赠奇物一件    ·    WASD 移动    左键连斩    右键蓄力    空格瞬身",17,mist,710);
         }else if(shop)Heading(m,"画 中 市 集","尚余  "+bag.coins+"  铜     ·     已花  "+bag.coinsSpent+"  铜");
-        else if(page==Page.Loot)Heading(m,bonusPick?"秘 匣 藏 珍":"卷 中 拾 遗","第"+numerals[room]+"卷     ·     三选一     ·     尚可取 "+lootLeft+" 次");
+        else if(page==Page.Loot)Heading(m,bonusPick?"秘 匣 藏 珍":"卷 中 拾 遗","第"+Number(room)+"卷     ·     三选一     ·     尚可取 "+lootLeft+" 次");
         else if(page==Page.Book){Book(m);return;}
         else if(page==Page.End){Ending(m);return;}
         else if(page==Page.Lot){Bamboo(m);return;}
@@ -136,7 +153,7 @@ public partial class Court {
             if(sold){Vertical(x,y+158,"已售罄",24,mist);continue;}
             var color=enough?inkUI:mist;
             Rule(x-121,y+16,242,1,brass);Rule(x-121,y+432,242,1,brass);
-            Seal(x+99,y+62,intro?new[]{"青锋","拔刀","身法"}[i]:def.rarity);
+            TierSeal(x+99,y+62,intro?new[]{"青锋","拔刀","身法"}[i]:def.rarity);
             Word(x-102,y+49,"0"+(i+1),17,mist,46);
             Crest(x,y+104,id);
             Vertical(x,y+199,intro?styles[i+1]:def.name,27,color);
@@ -147,6 +164,7 @@ public partial class Court {
         }
         if(shop){
             if(Action(m-310,647,"摇铃换货   ·   "+Fee+" 铜",bag.coins>=Fee))Refresh();
+            if(Action(m,647,"添墨回一滴 · 14 铜",CanHeal))BuyInk();
             if(Action(m+310,647,"拂 袖 离 去"))Enter(nextEffect);
         }else if(!intro&&Action(m,647,"舍宝换 8 铜"))Pick(-1);
     }
@@ -189,13 +207,13 @@ public partial class Court {
         int n=bag[id];
         return id switch{
             1=>$"+{50*n}%",2=>$"×{2+.4f*(n-1):0.0}",3=>$"+{35+15*(n-1)}%",4=>$"{4.5f/(1+.35f*(n-1)):0.00} 米",5=>$"{4.8f+.6f*(n-1):0.0} 米",6=>$"+{40*n}%",
-            7=>$"{n} 伤",8=>$"×{.5f+.5f*n}",9=>$"{1+n} 伤",10=>$"{1.25f*n} 伤",11=>$"{Chance:P0}",12=>$"{.6f*(1+n)} 伤",13=>$"{.75f+.35f*(n-1):P0}",14=>$"{Recharge:0.00} 秒",15=>$"{n} 记",16=>$"{2*n} 伤",17=>$"+{lostInk*40*n}%",18=>$"{Max(5,25-5*n)} 铜",19=>$"+{5*n*(bag.coinsSpent/20)}%",20=>$"碰撞 {2.2f*n:0.0} 伤",21=>$"+{35*(n-1)}%",22=>$"{2.35f+.3f*(n-1):0.00} 米",23=>$"{1+n} 蝶",24=>$"追加 {n} 次",25=>$"{70+35*(n-1)}%",26=>$"{1+n} 伤",27=>$"{n} 铜",28=>$"{wards}/{n+1} 枚",29=>$"{3.6f*n:0.0} 伤",30=>$"+{9*pigments.Count*n}%",31=>$"{2+n} 朵",32=>$"+{35*(n-1)}%",33=>$"余 {Max(0,n-revived)} 次",34=>$"瞬发 +{40*(n-1)}%",35=>$"{45+20*(n-1)}%",36=>$"{Min(50,30+5*n)}%",37=>$"+{35*(n-1)}%",38=>$"+{8*n}%",39=>$"{45+20*(n-1)}% 传伤",40=>$"墨影 {echoCount} 尊",41=>$"齐爆 +{45*(n-1)}%",_=>$"导墨 {2.8f*n:0.0} 伤"};
+            7=>$"{n} 伤",8=>$"×{.5f+.5f*n}",9=>$"{1+n} 伤",10=>$"{1.25f*n} 伤",11=>$"{Chance:P0}",12=>$"{.6f*(1+n)} 伤",13=>$"{.75f+.35f*(n-1):P0}",14=>$"{Recharge:0.00} 秒",15=>$"{n} 记",16=>$"{2*n} 伤",17=>$"+{lostInk*40*n}%",18=>$"{Max(5,25-5*n)} 铜",19=>$"+{5*n*(bag.coinsSpent/20)}%",20=>$"碰撞 {2.2f*n:0.0} 伤",21=>$"+{35*(n-1)}%",22=>$"{2.35f+.3f*(n-1):0.00} 米",23=>$"{1+n} 蝶",24=>$"追加 {n} 次",25=>$"{70+35*(n-1)}%",26=>$"{1+n} 伤",27=>$"{n} 铜",28=>$"{wards}/{Min(2,n)+1} 枚",29=>$"{3.6f*n:0.0} 伤",30=>$"+{9*pigments.Count*n}%",31=>$"{2+n} 朵",32=>$"+{35*(n-1)}%",33=>$"余 {Max(0,n-revived)} 次",34=>$"瞬发 +{40*(n-1)}%",35=>$"{45+20*(n-1)}%",36=>$"{Min(50,30+5*n)}%",37=>$"+{35*(n-1)}%",38=>$"+{8*n}%",39=>$"{45+20*(n-1)}% 传伤",40=>$"墨影 {echoCount} 尊",41=>$"齐爆 +{45*(n-1)}%",_=>$"导墨 {2.8f*n:0.0} 伤"};
     }
     void Ending(float m){
         bool won=me.hp>0&&room==8;
         Sheet(m-483,74,966,562,rice);Rule(m,126,1,411,brass);
-        Word(m-239,160,won?"此卷已清":"墨尽出画",45,rust);
-        Word(m-239,245,$"第{numerals[room]}卷    ·    斩敌 {slain}    ·    得宝 {bag.Total}",20,inkUI);
+        Word(m-239,160,won?(retired?"归隐江湖":"此卷已清"):"墨尽出画",45,rust);
+        Word(m-239,245,$"{Volume}    ·    斩敌 {slain}    ·    得宝 {bag.Total}",20,inkUI);
         Word(m-239,294,$"链深 {bag.maxChainDepth}    单击 {bag.maxSingleBurstDamage:0.0}    余铜 {bag.coins}",17,mist);
         Word(m-239,370,styles[path],24,inkUI);
         int n=0;
@@ -207,6 +225,9 @@ public partial class Court {
         int rare=0;for(int i=42;i>0;i--)if(Price(i)==52&&bag[i]==0){rare=i;break;}
         Word(m+238,171,rare==0?"下回再会":"此卷未藏   ·   绝世",19,mist);
         if(rare>0){Crest(m+238,273,rare);Word(m+238,366,RelicCatalog.All[rare].name,32,rust);Word(m+238,428,RelicCatalog.All[rare].summary,18,inkUI);}
-        if(Action(m,578,"R    重 开 一 卷"))NewGame(System.Environment.TickCount);
+        if(won&&!retired){
+            if(Action(m-239,578,"落印收卷（归隐）"))retired=true;
+            if(Action(m+239,578,"续纸再入（无限轮回）"))ContinueScroll();
+        }else if(Action(m,578,"R    重 开 一 卷"))NewGame(System.Environment.TickCount);
     }
 }

@@ -55,7 +55,7 @@ public partial class Court {
         if(shards.Count<16)shards.Add((a.p,elapsed));
         Splash(a,a.p);
     }
-    void ClearPaint(){flockAt=-10;zoomAt=-10;impactAt=-10;shards.Clear();frame=-1;HideBrushes(0);}
+    void ClearPaint(){flockAt=-10;zoomAt=-10;impactAt=-10;shards.Clear();aftermath?.Clear();frame=-1;HideBrushes(0);}
     void HideBrushes(int first){
         for(int j=first;j<usedBrushes;j++)wet[j].Hide();
         usedBrushes=first;
@@ -103,10 +103,14 @@ public partial class Court {
     }
     void LateUpdate(){
         if(review||plum||me==null)return;
+        ScrollPose();Ambience();
+        if(OnScroll)Aftermath.Landscape(focus,Time.unscaledTime,room);
+        if(OnScroll&&page!=Page.Fight)Aftermath.Render(elapsed,cam,feedbackTime);
         FlashFrame();
+        ApplyHitstopJitter();
         int old=usedBrushes;usedBrushes=0;
         if((campaign&&page==Page.Fight||!campaign&&bag.Active&&!ended)){
-            Decorate();DrawMastery();DrawBirds();
+            Decorate();DrawMastery();aftermath?.Render(elapsed,cam,feedbackTime);
             int wings=0,rings=0,flowers=0;
             foreach(var a in pending){
                 if(a.shape==Shape.Butterfly&&a.age>0&&wings++<16)Wing(a);

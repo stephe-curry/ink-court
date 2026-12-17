@@ -16,6 +16,7 @@ public partial class Court {
         ResetExtras();notice=-10;ClearPaint();
     }
     void Take(int id){
+        if(campaign&&Capped(id))return;
         pure=false;int oldLife=(int)me.hp;bag.Take(id);Recount();me.hp=Min(me.hp,bag.maxHp);lostInk+=oldLife-(int)me.hp;
         var r=RelicCatalog.All[id];
         title=r.name+(bag[id]>1?$" ×{bag[id]-1} → ×{bag[id]}":"");detail=r.summary;seal=r.rarity;notice=Time.unscaledTime;
